@@ -1,0 +1,8 @@
+{
+  "product": "fixtures",
+  "rules": {},
+  "entries": [
+    { "page": "good-vs-saved-png", "url": "http://localhost:8732/good.html", "mockup_png": "fixtures/good.locked.png", "viewports": ["1440x900"], "max_diff_pct": 0.5 },
+    { "page": "good-wrong-size", "url": "http://localhost:8732/good.html", "mockup_png": "fixtures/good.locked.png", "viewports": ["1024x768"], "max_diff_pct": 0.5 }
+  ]
+}

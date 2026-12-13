@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Inside the design session</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#0e0f14;--dim:#4a4d59;--mute:#8a8d99;--line:rgba(14,15,20,.10);--ln:#8a82a3;--violet:#7a4fc0;--rust:#d1613a;--tint:rgba(145,99,207,.14)}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;padding:48px 56px}
+.eyebrow{font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+h1{font:300 42px/1.05 Archivo,sans-serif;font-stretch:95%;margin:12px 0 6px}
+.lede{color:var(--dim);max-width:760px}
+.wrap{display:grid;grid-template-columns:380px 1fr;gap:48px;margin-top:32px;align-items:start}
+.steps{position:relative;padding-left:28px}
+.steps:before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.bar{position:absolute;left:11px;top:14px;width:2px;background:var(--violet);height:0;transition:height .6s ease}
+.st{position:relative;padding:10px 14px;margin-bottom:6px;border-radius:10px;cursor:pointer;transition:.3s}
+.st .d{position:absolute;left:-25px;top:13px;width:14px;height:14px;border-radius:50%;background:#fff;border:1.5px solid var(--ln);transition:.3s}
+.st.done .d{border-color:var(--violet);background:var(--violet)}
+.st.on{background:var(--tint)}
+.st.on .d{border-color:var(--violet);background:var(--violet);box-shadow:0 0 0 5px rgba(145,99,207,.2)}
+.st.gate .d{border-radius:3px}
+.st.you .d{border-color:var(--rust)}.st.you.on .d,.st.you.done .d{background:var(--rust);border-color:var(--rust);box-shadow:none}
+.k{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.st.gate .k{color:var(--rust)}
+.t{font:500 16px/1.25 Archivo;font-stretch:95%}
+.panel{border:1px solid var(--line);border-radius:16px;padding:32px 36px;min-height:520px}
+.num{font:500 12px 'JetBrains Mono',monospace;color:var(--rust)}
+h2{font:400 30px/1.1 Archivo;font-stretch:95%;margin:8px 0 10px}
+.panel>p{color:var(--dim);max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.chip{font:500 12px 'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:#fff}
+.chip.v{border-color:var(--violet);color:var(--violet);background:var(--tint)}
+.chip.r{border-color:var(--rust);color:var(--rust)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.cell{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--dim)}
+.cell b{display:block;color:var(--fg);font:500 13px Inter;margin-bottom:2px}
+.ex{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ex-h{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:9px 14px;border-bottom:1px solid var(--line);background:#fafafc}
+.ex pre{font:12.5px/1.6 'JetBrains Mono',monospace;padding:14px;white-space:pre-wrap;margin:0}
+.ok{color:#2f8f5b}.bad{color:var(--rust)}.vv{color:var(--violet)}.m{color:var(--mute)}
+code{font:12.5px 'JetBrains Mono',monospace;color:var(--violet)}
+.fade{animation:fade .45s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.ctrl{display:flex;gap:10px;margin-top:18px;font:500 12px 'JetBrains Mono',monospace;color:var(--mute);align-items:center}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--fg)}
+.board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.fr{border:1px solid var(--line);border-radius:10px;padding:10px;font:500 11px 'JetBrains Mono',monospace;color:var(--mute)}
+.fr.pick{border-color:var(--violet);background:var(--tint);color:var(--violet)}
+.fr svg{width:100%;display:block;margin-top:6px}
+.parts{margin-top:64px;border-top:1px solid var(--line);padding-top:36px}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.col{border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px}
+.col.in{background:var(--tint);border-color:rgba(122,79,192,.35)}
+.col h3{font:500 17px Archivo;font-stretch:95%;margin-bottom:2px}
+.col .s{font-size:12.5px;color:var(--mute);margin-bottom:12px}
+.f{border-top:1px solid var(--line);padding:9px 0}
+.f code{font-size:12px}
+.f div{font-size:13px;color:var(--dim)}
+</style></head><body>
+<div class="eyebrow">Design harness · step 02 in detail</div>
+<h1>Inside the design session</h1>
+<p class="lede"><a href="workflow.html" style="color:var(--violet)">← The full circle</a><br>What one design session uses, in order: the skills, the design system, the principles and the gates. The example is still <b>#412 Bookings page: new date picker</b>.</p>
+
+<div class="wrap">
+  <div><div class="steps" id="steps"><div class="bar" id="bar"></div></div>
+  <div class="ctrl"><button id="play">Pause</button><button id="prev">Back</button><button id="next">Next</button></div></div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<section class="parts">
+<div class="eyebrow">What the design harness is made of</div>
+<h2 style="margin-top:10px">One plugin, two skills, one check, one source gate</h2>
+<p style="color:var(--dim);max-width:720px">The <code>design-harness</code> plugin holds the purple parts. The grey parts come from other plugins or live in each product repo.</p>
+<div class="pg">
+ <div class="col in"><h3>Skills</h3><div class="s">In the plugin · how to design</div>
+  <div class="f"><code>design-harness</code><div>The order: layer 0 profile, layer 1 UX, layer 2 UI, layer 3 styling, then the gates.</div></div>
+  <div class="f"><code>os-ds-principles</code><div>The standard for layer 2. impeccable proposes, these rules measure: interaction cost, Fitts, Hick, Gestalt, type, colour, forms, buttons.</div></div>
+ </div>
+ <div class="col in"><h3>The check</h3><div class="s">In the plugin · <code>check/</code></div>
+  <div class="f"><code>lock.mjs</code><div>Checks a mockup. Locks it: screenshots and the registry entry. <code>--check-only</code> writes nothing.</div></div>
+  <div class="f"><code>run.mjs</code><div>Checks every build in the registry. Fails on a hard problem or a missing URL.</div></div>
+  <div class="f"><code>check.js</code><div>The page rules. They run inside the page.</div></div>
+  <div class="f"><code>compare.mjs</code><div>The screenshot match against the locked mockup.</div></div>
+  <div class="f"><code>browser.mjs</code><div>Its own temp folder and browser for each run. Safe for many sessions at once.</div></div>
+ </div>
+ <div class="col"><h3>Other plugins</h3><div class="s">Used by the layers and the check</div>
+  <div class="f"><code>intent:journey · fortify · articulate · include</code><div>Layer 1, UX.</div></div>
+  <div class="f"><code>impeccable</code><div>Layer 2, layout.</div></div>
+  <div class="f"><code>gstack browse</code><div>The browser that the check drives.</div></div>
+  <div class="f"><code>hallmark</code> <span style="font-size:11px;color:var(--rust)">os-ds gem</span><div>The source gate. 15 rules on the code. Base policy in os-ds, overlay per product.</div></div>
+  <div class="f"><code>design-pm</code><div>The hub that starts the sessions and the briefs.</div></div>
+ </div>
+ <div class="col"><h3>In each product repo</h3><div class="s">Changes per project</div>
+  <div class="f"><code>design-styling*.md</code><div>The styling profile: the design system, classes, tokens and viewports.</div></div>
+  <div class="f"><code>.design/registry.json</code><div>One entry per locked page. Written by <code>lock.mjs</code>.</div></div>
+  <div class="f"><code>.design/locked/&lt;page&gt;/*.png</code><div>The locked screenshots.</div></div>
+  <div class="f"><code>The real CSS</code><div>The design system (os-ds) and the app's stylesheets.</div></div>
+  <div class="f"><code>.hallmark.yml · baseline</code><div>The product's hallmark overlay and its list of old problems.</div></div>
+ </div>
+</div>
+
+<div class="eyebrow" style="margin-top:48px">What the design workflow is made of</div>
+<h2 style="margin-top:10px">The design-pm plugin runs the whole circle</h2>
+<p style="color:var(--dim);max-width:720px">It starts and tracks the sessions. The design harness is what each design and build session uses inside.</p>
+<div class="pg">
+ <div class="col in"><h3>Hub</h3><div class="s">Skill and agent</div>
+  <div class="f"><code>design-pm</code><div>The skill: backlog, decisions, sessions, status.</div></div>
+  <div class="f"><code>design-pm-hub</code><div>The agent that runs as the hub.</div></div>
+ </div>
+ <div class="col in"><h3>References</h3><div class="s">How each part works</div>
+  <div class="f"><code>designer-rules</code><div>Your rules, learned from past waves.</div></div>
+  <div class="f"><code>session-briefs</code><div>The brief for design, build, verify and tooling sessions.</div></div>
+  <div class="f"><code>visual-decision-boards</code><div>Today vs proposed, on the canvas.</div></div>
+  <div class="f"><code>conformance-harness · verification</code><div>The checks and the second-session verify.</div></div>
+  <div class="f"><code>delivery-loop · test-scope · tooling-recipes · troubleshooting</code><div>Merging, scoped tests, tools, fixes.</div></div>
+ </div>
+ <div class="col in"><h3>Per product</h3><div class="s">profiles/</div>
+  <div class="f"><code>harbor-ops · acme</code><div>Each product's defaults and its styling profile.</div></div>
+  <div class="f"><code>TEMPLATE.md</code><div>Start a profile for a new product.</div></div>
+  <div class="f"><code>test_scope.py</code><div>Picks only the tests a change touches.</div></div>
+ </div>
+ <div class="col in"><h3>Proof it works</h3><div class="s">examples/ and evals/</div>
+  <div class="f"><code>4 examples</code><div>A brief, a decision board, a build report, a status check.</div></div>
+  <div class="f"><code>5 evals</code><div>Visual before asking, check main first, build-ready gate, scoped tests, status check shape.</div></div>
+ </div>
+</div>
+<p style="color:var(--mute);font-size:13px;margin-top:14px">Also in the design-harness plugin: <code>check/README.md</code>, test pages in <code>check/examples/</code>, and this workflow graphic in <code>docs/</code>.</p>
+</section>
+
+<script>
+const S=[
+{k:'Input',t:'The brief from the hub',
+ p:'The hub starts the session with a brief. The session does not start from zero.',
+ chips:['design-pm skill','session-briefs.md','designer-rules.md'],
+ grid:[['The issue','#412 and what the designer asked for.'],['Earlier decisions','Decisions to respect. Change them only with the designer.'],['Product profile','Viewports, wording, component conventions.'],['Done when','Locked, on the canvas, recorded on the tracker.']]},
+{k:'Layer 0',t:'Find the styling profile',
+ p:'The session finds the project\'s styling profile. It names the design system, its class rules, its tokens and how to build a mockup from the real CSS. Its rules win over every other skill.',
+ chips:['design-styling.md','design-styling-ec2.md','Covers: line picks one'],
+ eh:'Session log',e:`Found 2 profiles:
+  design-styling.md       Covers: staff screens
+  <span class="vv">design-styling-ec2.md   Covers: guest screens</span>  ← Bookings is a guest page
+Read fully. <span class="m">Never mix two profiles. None found → stop and ask.</span>`},
+{k:'Layer 1 · UX',t:'Decide what the screen is for',
+ p:'Four intent skills run before anything is drawn. Output: the screen\'s jobs, its states and its words.',
+ chips:['intent:journey','intent:fortify','intent:articulate','intent:include'],
+ grid:[['journey','The task and its states: pick a date, see times, book.'],['fortify','Empty, loading, error, edge: no dates free, 60 days out, slow network.'],['articulate','Words: sentence case, verb first. "More dates", "Book 14 May".'],['include','Keyboard, focus and small screens.']]},
+{k:'Layer 2 · UI',t:'Shape the layout',
+ p:'impeccable proposes the layout: regions, order and the one primary action. Then os-ds-principles measures it. impeccable proposes, the principles measure. Where they disagree, the principles win.',
+ chips:['impeccable:impeccable','os-ds-principles'],
+ grid:[['Interaction cost','An inline control beats a modal.'],['Fitts\'s Law','Primary and mobile targets 48px.'],['Hick\'s Law','A clear default. Show more only when asked.'],['Gestalt','Spacing before boxes. No box in a box.'],['Type and colour','45–90 characters a line. Neutral UI, one accent, 4.5:1 contrast.'],['Forms and buttons','One primary action. No disabled buttons, show the reason.']]},
+{k:'Layer 3 · Styling',t:'Style it with the real design system',
+ p:'The mockup is built on the real product page, with the app\'s compiled CSS. Only classes that exist. Only named tokens.',
+ chips:['real CSS snapshot','os-ds classes','--tokens only','mk- prefix for mockup-only CSS','hallmark (on shipped code)'],
+ eh:'Session log',e:`grep os-ds.css "os-chip"      <span class="ok">✓ exists</span>
+grep os-ds.css "os-chip--lg"  <span class="bad">✗ not found</span> → use os-chip + size token
+colour: var(--accent)         <span class="m">never #7a4fc0</span>
+mockup-b.html = live page shell + new body
+<span class="m">Code that ships also runs hallmark (gate 3, in the build).</span>`},
+{k:'Gate 1',t:'Check before you see it',gate:1,
+ p:'Every mockup is checked before it is shown. It writes nothing. Every hard problem is fixed first. You never see a mockup that fails.',
+ chips:['lock.mjs --check-only','check.js rules'],
+ grid:[['unknown-class · hard','A class no stylesheet defines.'],['banned-class · hard','Dead prefixes, like dv- or ao-.'],['off-token-colour · hard','A colour that is not a token.'],['off-scale-type · hard','A font size not on the type scale.'],['inline-style · per product','style="…" on elements.'],['touch-target · soft','Tap targets under 44px on phones.']],
+ eh:'Terminal',e:`$ node lock.mjs --page bookings --mockup …/mockup-b.html --check-only
+<span class="bad">✗ hard</span>  off-scale-type: font-size 15px not on the scale
+<span class="m">  … session fixes it …</span>
+<span class="ok">✓ pass</span>  nothing written`},
+{k:'You',t:'The decision board',you:1,
+ p:'You see today and each option side by side. One trade-off line per option. One recommendation. One question.',
+ chips:['visual-decision-boards.md','Design canvas','one question'],board:1},
+{k:'Gate 2',t:'Lock',gate:1,
+ p:'When you say lock, the lock saves the screenshots and writes the registry. It takes the checks from the mockup itself. If a hard rule fails, it writes nothing.',
+ chips:['lock.mjs','.design/registry.json','locked/<page>/*.png'],
+ eh:'Registry entry',e:`{ "page": "bookings",
+  "viewports": ["375x812", "1440x900"],
+  "mockup_png": "locked/bookings/{vp}.png",
+  "must_have_text": ["Choose a date", "More dates"],
+  "max_count": { ".os-btn--primary": 1 },
+  "url": <span class="vv">null  ← the build session fills this in</span> }`},
+{k:'Gate 3 · build',t:'Hallmark reads the code',gate:1,
+ p:'In the build session, hallmark scans the source code next to the page check. It catches what a screenshot cannot see. It fails only on new problems, not on old ones in the baseline. Both gates must pass before the build is ready.',
+ chips:['bundle exec hallmark','os-ds gem','.hallmark.base.yml','.hallmark.yml overlay','.hallmark-baseline.yml'],
+ grid:[['naked_hex','#7a4fc0 written where a token belongs.'],['raw_palette','Tailwind colours like bg-gray-200.'],['raw_spacing','Spacing off the scale.'],['undefined_token','var(--x) that does not exist.'],['lookalike','A home-made copy of an os-ds component.'],['off_scale_type · dark_mode · …','15 rules in all.']],
+ eh:'Terminal',e:`$ bundle exec hallmark
+<span class="bad">✗ NakedHex</span>  app/views/bookings/_chips.html.erb:12  #7a4fc0
+<span class="m">  … build session uses var(--accent) …</span>
+<span class="ok">✓ 0 new offenses</span>  (baseline: 41 old, untouched)`},
+{k:'Output',t:'Recorded and handed on',
+ p:'The decision goes on the canvas and the tracker. The hub turns it into a build issue. The registry entry is what every build is checked against.',
+ chips:['canvas: Locked designs','tracker comment','build issue'],
+ grid:[['Canvas','Mockup on the "Locked designs" page.'],['Tracker','The decision on #412, in words.'],['Registry','The checks for the build.'],['Next','Build session (step 06).']]}
+];
+const steps=document.getElementById('steps'),panel=document.getElementById('panel'),bar=document.getElementById('bar');
+S.forEach((s,i)=>{const d=document.createElement('div');d.className='st'+(s.gate?' gate':'')+(s.you?' you':'');d.innerHTML=`<div class="d"></div><div class="k">${s.k}</div><div class="t">${s.t}</div>`;d.onclick=()=>go(i);steps.appendChild(d)});
+const els=[...steps.querySelectorAll('.st')];
+const mini=(hl)=>`<svg viewBox="0 0 100 64" fill="none" stroke="#8a82a3" stroke-width="1.2" stroke-linecap="round"><rect x="4" y="4" width="92" height="56" rx="5"/><path d="M12 16h40" stroke-width="1"/>${hl==1?'<rect x="12" y="24" width="76" height="26" rx="3"/><path d="M12 32h76M12 41h76M31 24v26M50 24v26M69 24v26" stroke-width=".8"/>':hl==2?'<rect x="12" y="26" width="16" height="12" rx="6" fill="#9163CF" fill-opacity=".25" stroke="#7a4fc0"/><rect x="31" y="26" width="16" height="12" rx="6"/><rect x="50" y="26" width="16" height="12" rx="6"/><path d="M70 32h18" stroke="#7a4fc0"/>':'<rect x="12" y="24" width="50" height="12" rx="3"/><path d="M55 28l3 3 3-3" stroke-width="1"/>'}</svg>`;
+let cur=0,timer,playing=true;
+function go(i){cur=(i+S.length)%S.length;const s=S[cur];
+ els.forEach((e,k)=>{e.classList.toggle('on',k==cur);e.classList.toggle('done',k<cur)});
+ const on=els[cur];bar.style.height=(on.offsetTop+14-14)+'px';
+ let h=`<div class="num">${String(cur+1).padStart(2,'0')} / ${String(S.length).padStart(2,'0')} · ${s.k}</div><h2>${s.t}</h2><p>${s.p}</p>`;
+ h+=`<div class="chips">${s.chips.map((c,j)=>`<span class="chip ${s.gate?'r':j==0?'v':''}">${c}</span>`).join('')}</div>`;
+ if(s.grid)h+=`<div class="grid">${s.grid.map(([b,t])=>`<div class="cell"><b>${b}</b>${t}</div>`).join('')}</div>`;
+ if(s.board)h+=`<div class="board"><div class="fr">TODAY<br>dropdown${mini(0)}</div><div class="fr">A · inline calendar${mini(1)}</div><div class="fr pick">B · date chips ★${mini(2)}</div></div>
+ <div class="ex"><div class="ex-h">Example · what you read</div><pre>A: shows the whole month. <span class="m">Costs space on phones.</span>
+B: next 5 dates as chips + "More dates". <span class="m">Fast for most bookings.</span>
+<span class="vv">Recommend B.</span>  Lock B?</pre></div>`;
+ if(s.e)h+=`<div class="ex"><div class="ex-h">Example · ${s.eh}</div><pre>${s.e}</pre></div>`;
+ panel.innerHTML=h;panel.classList.remove('fade');void panel.offsetWidth;panel.classList.add('fade');
+ clearTimeout(timer);if(playing)timer=setTimeout(()=>go(cur+1),7000);}
+document.getElementById('play').onclick=e=>{playing=!playing;e.target.textContent=playing?'Pause':'Play';go(cur)};
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+go(0);
+</script></body></html>

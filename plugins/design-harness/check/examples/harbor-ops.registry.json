@@ -1,0 +1,17 @@
+{
+  "product": "harbor-ops",
+  "rules": {
+    "banned_class_prefixes": ["dv-", "ao-"],
+    "ignore_class_prefixes": ["mk-", "js-", "is-", "has-"],
+    "inline_style": "warn",
+    "touch_min_px": 44
+  },
+  "entries": [
+    {
+      "page": "calm-stay-drawer",
+      "url": "http://localhost:8731/full.html",
+      "viewports": ["1440x900", "1024x768"],
+      "max_count": { ".os-btn--primary": 1 }
+    }
+  ]
+}

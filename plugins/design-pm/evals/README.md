@@ -1,0 +1,24 @@
+# design-pm evals
+
+Each case: `prompt.md` (the user turn) + `graders/criteria.md` (LLM judge). Run:
+`claude plugin eval plugins/design-pm --runs 2 -j 4` (adds a no-plugin baseline arm).
+
+## Results, 2026-10-17 (manual run: Sonnet subagents, 1 run per arm, graded by hand)
+
+`claude plugin eval` could not authenticate from inside the desktop app, so the same cases ran as
+with-skill / without-skill subagents.
+
+| Case | With skill | Without | What the baseline did |
+|---|---|---|---|
+| visual-before-asking | pass | pass | Passed only because the designer's global CLAUDE.md has the same rule |
+| build-ready-gate | pass | **fail** | Told the builder to push a Draft MR; no independent verification |
+| check-main-first | pass | **fail** | Read the issue and went to decision 1; never checked whether it shipped |
+| status-check-shape | pass | partial | Grouped OK, but "verification" was the hub reviewing itself, no icons/titles |
+| scoped-tests (2026-10-18) | pass | **fail** | Ran full `bin/rails test`, offered full `test:system`, 8 funnel system tests for a CSS + copy change |
+| start-sessions-on-handover (2026-12-13) | pass | not run | With skill: checked main, then planned one `user_asked` session per issue in the same turn, no "which first?" |
+
+Fix from this run: the status-check example put an "awaiting verification" build under ⚠️ needs
+you and the with-skill run copied it; the example now keeps it under 🔄.
+
+From scoped-tests: the baseline's one good idea (grep tests for the old copy string) became the
+"Copy changes" rule in references/test-scope.md.

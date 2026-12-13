@@ -1,0 +1,9 @@
+{
+  "name": "session-board",
+  "version": "0.1.0",
+  "description": "Keeps a status icon on every session title and shows a prioritised board of what each session needs from you",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "novas-mv"
+  }
+}

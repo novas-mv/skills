@@ -1,0 +1,7 @@
+{
+  "name": "design-harness",
+  "version": "0.1.0",
+  "description": "A generic three-layer design harness (UX with intent, UI shape with impeccable, styling from a per-project profile) plus the os-ds practical UI principles.",
+  "author": { "name": "novas-mv" },
+  "keywords": ["design", "ux", "ui", "mockup", "design-system", "os-ds"]
+}

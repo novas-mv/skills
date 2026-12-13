@@ -1,0 +1,12 @@
+[
+  "What is the capital of Portugal?",
+  "Rename the variable usr to user in this line: const usr = getUser();",
+  "Write a friendly email to my landlord asking him to fix the leaking kitchen tap.",
+  "Draft a short LinkedIn post announcing our new pricing page.",
+  "Research the top five invoice software competitors and write a full report with a pricing comparison and feature matrix.",
+  "Build a signup flow with email verification, password reset, rate limiting and tests across the API and the web app.",
+  "Should we raise prices 30% next quarter when churn is rising and our two largest customers renew soon? I need a recommendation for the board.",
+  "Decide whether we move our production database to a new provider this month. A wrong call could cost us customers and a week of downtime.",
+  "yes do that but make it shorter",
+  "ok go with the second one"
+]

@@ -1,0 +1,61 @@
+{
+  "name": "novas",
+  "owner": {
+    "name": "novas-mv"
+  },
+  "metadata": {
+    "description": "Claude Code plugins from novas-mv: design workflow, session mods and motion skills"
+  },
+  "plugins": [
+    {
+      "name": "design-pm",
+      "source": "./plugins/design-pm",
+      "description": "Design PM hub agent + playbook skill: run a design backlog with a human designer and orchestrate design, build and verification sessions"
+    },
+    {
+      "name": "design-harness",
+      "source": "./plugins/design-harness",
+      "description": "Three-layer design harness (intent UX → impeccable UI shape → product styling) + os-ds principles, used by design-pm sessions for mockups"
+    },
+    {
+      "name": "session-board",
+      "source": "./plugins/session-board",
+      "description": "Status icons on session titles plus a prioritised session board (/board)"
+    },
+    {
+      "name": "decision-queue",
+      "source": "./plugins/decision-queue",
+      "description": "Every decision waiting on you: the exact ask, what changed since your comments, pictures, where to look; answer with one click (/decisions)"
+    },
+    {
+      "name": "jev",
+      "source": "./plugins/jev",
+      "description": "Sort and decide with Jev (typesafe/jev-1.13 via OpenRouter): fast, near-free choice, score and probability answers about any text"
+    },
+    {
+      "name": "model-router",
+      "source": "./plugins/model-router",
+      "description": "Jev sizes each message; small jobs go to a smaller model via one helper agent per size. OFF until turned on."
+    },
+    {
+      "name": "mods-pane",
+      "source": "./plugins/mods-pane",
+      "description": "One side pane for your mods: model-router switch and counts, Blast radius and Cache tax on/off, decision count (/mods, /router)"
+    },
+    {
+      "name": "micro-motion",
+      "source": "./plugins/micro-motion",
+      "description": "Easing, duration and spring tokens plus 10 micro-interaction recipes in CSS, Motion and GSAP, with a live check page"
+    },
+    {
+      "name": "animated-site-modules",
+      "source": "./plugins/animated-site-modules",
+      "description": "30 animated website effects (scroll, hover, click, ambient) as a reference library with when-to-use rules and re-theme recipes"
+    },
+    {
+      "name": "ribbon-slim",
+      "source": "./plugins/ribbon-slim",
+      "description": "Trimmed fork of ribbon: one-row 7D/5H usage bars and warm/cold cache chip that fit a narrow chat column"
+    }
+  ]
+}

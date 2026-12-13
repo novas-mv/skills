@@ -1,0 +1,7 @@
+{
+  "name": "jev",
+  "version": "0.1.0",
+  "description": "Sort and decide with Jev (typesafe/jev-1.13 on OpenRouter): fast, near-free choice, score and probability answers about any text",
+  "author": { "name": "novas-mv" },
+  "keywords": ["jev", "classification", "triage", "openrouter", "decisions"]
+}

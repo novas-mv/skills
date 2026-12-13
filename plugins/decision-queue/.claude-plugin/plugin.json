@@ -1,0 +1,17 @@
+{
+  "name": "decision-queue",
+  "version": "0.1.2",
+  "description": "Every decision waiting on you: the exact ask, what changed since your last comments, pictures, and where to look; answer with one click",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "novas-mv"
+  },
+  "userConfig": {
+    "decisions_file": {
+      "type": "string",
+      "title": "Decisions file",
+      "description": "The decisions.json the hub and sessions keep current",
+      "default": "~/Repos/agents-and-skills/state/decisions.json"
+    }
+  }
+}

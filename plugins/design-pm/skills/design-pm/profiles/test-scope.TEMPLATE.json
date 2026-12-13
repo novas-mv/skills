@@ -1,0 +1,205 @@
+{
+  "tiers": {
+    "ux": [
+      "app/models/*",
+      "app/services/*",
+      "app/jobs/*",
+      "app/policies/*",
+      "app/queries/*",
+      "app/mailboxes/*",
+      "app/channels/*",
+      "app/middleware/*",
+      "app/avo/*",
+      "app/lib/*",
+      "app/mailers/*.rb",
+      "db/*",
+      "lib/*",
+      "config/initializers/*",
+      "config/environments/*",
+      "config/application.rb",
+      "config/audit_allowlist.yml",
+      "config/cable.yml",
+      "config/database.yml",
+      "config/deploy.yml",
+      "config/disposable_email_domains.yml",
+      "config/dive_site_catalog.yml",
+      "config/regions.yml",
+      "config/plans.yml",
+      "config/platform_billing.yml",
+      "config/platform_offers.yml",
+      "config/secrets.yml",
+      "config/sidekiq.yml",
+      "config/storage.yml",
+      "Gemfile",
+      "Gemfile.lock",
+      "package.json",
+      "yarn.lock",
+      "Dockerfile",
+      ".gitlab-ci.yml",
+      "app/controllers/*",
+      "app/forms/*",
+      "app/helpers/*",
+      "app/javascript/*",
+      "config/routes.rb",
+      "config/routes/*",
+      "test/*"
+    ],
+    "visual": [
+      "app/views/*",
+      "app/assets/stylesheets/*",
+      "app/assets/images/*",
+      "config/locales/*",
+      "*.md",
+      "docs/*",
+      "design/*",
+      ".claude/*"
+    ]
+  },
+  "always": {
+    "visual": [
+      "mise exec -- yarn build:css   # only if stylesheets changed",
+      "mise exec -- bin/rails test test/lint/design_system_gate_test.rb test/lint/contrast_gate_test.rb test/lint/css_import_gate_test.rb test/lint/css_not_selector_test.rb test/lint/os_prefix_collision_gate_test.rb test/lint/view_class_resolves_gate_test.rb test/lint/lucide_icon_gate_test.rb test/lint/os_body_shell_scope_test.rb test/lint/dv_select_gate_test.rb test/lint/booking_icons_gate_test.rb",
+      "<conformance harness for the touched areas only>   # profile: design:conformance[<area>]",
+      "<visual regression, main vs branch, at the regression scope above>"
+    ],
+    "ux": [
+      "mise exec -- yarn build && mise exec -- yarn build:css   # only if JS/CSS changed",
+      "mise exec -- bin/rails test test/lint/design_system_gate_test.rb test/lint/contrast_gate_test.rb test/lint/css_import_gate_test.rb test/lint/css_not_selector_test.rb test/lint/os_prefix_collision_gate_test.rb test/lint/view_class_resolves_gate_test.rb test/lint/lucide_icon_gate_test.rb test/lint/os_body_shell_scope_test.rb test/lint/dv_select_gate_test.rb test/lint/booking_icons_gate_test.rb test/lint/js_class_selector_gate_test.rb test/lint/popover_nav_guard_test.rb test/lint/unresolved_route_controllers_test.rb",
+      "<conformance harness for the touched areas only>",
+      "<visual regression, main vs branch, at the regression scope above>"
+    ]
+  },
+  "unit_cmd": "mise exec -- bin/rails test {files}",
+  "browser_cmd": "mise exec -- bin/rails test {files}",
+  "browser_test_dirs": [
+    "test/system/"
+  ],
+  "test_suffix": "_test.rb",
+  "map_visual_files": true,
+  "map": [
+    {
+      "from": "^app/controllers/(?:(.*)/)?([^/]+)_controller\\.rb$",
+      "to": "test/controllers/\\1/\\2_controller_test.rb"
+    },
+    {
+      "from": "^app/controllers/(?:.*/)?([^/]+)_controller\\.rb$",
+      "grep": [
+        "test/integration",
+        "test/system"
+      ],
+      "pattern": "\\1",
+      "max": 4
+    },
+    {
+      "from": "^app/helpers/(.+)\\.rb$",
+      "to": "test/helpers/\\1_test.rb"
+    },
+    {
+      "from": "^app/forms/(.+)\\.rb$",
+      "to": "test/forms/\\1_test.rb"
+    },
+    {
+      "from": "^app/views/((?:[^/]+/)*[^/_][^/]*)/[^/]+$",
+      "to": "test/controllers/\\1_controller_test.rb"
+    },
+    {
+      "from": "^app/views/(.+)/[^/]+$",
+      "grep": [
+        "test/system",
+        "test/integration"
+      ],
+      "pattern": "\\1",
+      "max": 4
+    },
+    {
+      "from": "^app/javascript/controllers/(.+)_controller\\.js$",
+      "grep": [
+        "test/system"
+      ],
+      "pattern": "\\1",
+      "max": 4
+    },
+    {
+      "from": "^app/models/(.+)\\.rb$",
+      "to": "test/models/\\1_test.rb"
+    },
+    {
+      "from": "^app/services/(.+)\\.rb$",
+      "to": "test/services/\\1_test.rb"
+    },
+    {
+      "from": "^app/queries/(.+)\\.rb$",
+      "to": "test/queries/\\1_test.rb"
+    },
+    {
+      "from": "^app/jobs/(.+)\\.rb$",
+      "to": "test/jobs/\\1_test.rb"
+    },
+    {
+      "from": "^app/mailers/(.+)\\.rb$",
+      "to": "test/mailers/\\1_test.rb"
+    },
+    {
+      "from": "^app/policies/(.+)\\.rb$",
+      "to": "test/policies/\\1_test.rb"
+    }
+  ],
+  "high_risk": [
+    {
+      "name": "pricing",
+      "globs": [
+        "app/services/quotes/*pricing*",
+        "app/services/quotes/price_lines.rb",
+        "app/services/*pric*",
+        "app/models/*price*"
+      ],
+      "tests": []
+    },
+    {
+      "name": "schema/migrations",
+      "globs": [
+        "db/*"
+      ],
+      "tests": [
+        "test/lint/schema_drift_gate_test.rb",
+        "test/lint/schema_migrations_catalog_test.rb"
+      ]
+    },
+    {
+      "name": "dependencies/infra",
+      "globs": [
+        "Gemfile",
+        "Gemfile.lock",
+        "package.json",
+        "yarn.lock",
+        "Dockerfile",
+        ".gitlab-ci.yml",
+        "config/initializers/*",
+        "config/environments/*"
+      ],
+      "tests": []
+    },
+    {
+      "name": "auth/payments/tenancy",
+      "globs": [
+        "app/policies/*",
+        "app/controllers/*session*",
+        "app/controllers/*payment*",
+        "app/models/*tenant*",
+        "app/middleware/*"
+      ],
+      "tests": [
+        "test/lint/tenant_neutral_gate_test.rb"
+      ]
+    }
+  ],
+  "shared": [
+    "app/assets/stylesheets/application.css",
+    "app/assets/stylesheets/components/*",
+    "app/views/layouts/*",
+    "app/views/shared/*",
+    "app/helpers/application_helper.rb",
+    "app/javascript/application.js",
+    "Gemfile.lock"
+  ]
+}

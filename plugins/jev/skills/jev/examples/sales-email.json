@@ -1,0 +1,38 @@
+{
+  "state": {
+    "from": "dana.reyes@brightwave-logistics.example",
+    "subject": "Quote for 40 seats + onboarding this quarter?",
+    "body": "Hi, I'm VP Ops at Brightwave Logistics (about 600 staff). We are replacing our dispatch tool before our contract ends on Dec 31 and our budget is approved. We need 40 seats plus onboarding help. Can you send a quote and a time for a call this week? Thanks, Dana"
+  },
+  "questions": {
+    "lead_strength": {
+      "type": "score",
+      "instructions": "How strong a sales lead is this email?",
+      "criteria": [
+        "Not a lead: spam, vague, or no buying intent",
+        "Weak: curious, no budget or timeline",
+        "Medium: real interest, unclear budget or timing",
+        "Strong: clear need, budget, timeline and a specific ask"
+      ]
+    },
+    "email_kind": {
+      "type": "choice",
+      "instructions": "What kind of email is this?",
+      "criteria": {
+        "quote_request": "The sender asks for pricing or a quote",
+        "support": "The sender needs help with a product they already use",
+        "cold_pitch": "The sender is selling something to us",
+        "general_question": "A question that is not about buying",
+        "other": "Anything else"
+      }
+    },
+    "needs_personal_reply": {
+      "type": "noul",
+      "instructions": "Does this email need a personal reply from a human?",
+      "criteria": {
+        "true": "A person must write back, for example a quote, a call, or a custom answer",
+        "false": "An automatic reply or no reply is enough"
+      }
+    }
+  }
+}

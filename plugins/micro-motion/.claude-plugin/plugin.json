@@ -1,0 +1,7 @@
+{
+  "name": "micro-motion",
+  "version": "0.1.0",
+  "description": "Easing, duration and spring tokens plus micro-interaction recipes (button, toggle, menu, modal, toast, list, layout, tabs, accordion, copy) in CSS, Motion and GSAP, with a live check page",
+  "author": { "name": "novas-mv" },
+  "keywords": ["motion", "animation", "easing", "spring", "micro-interactions", "gsap", "framer-motion", "css"]
+}

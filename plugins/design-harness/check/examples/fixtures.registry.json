@@ -1,0 +1,8 @@
+{
+  "product": "fixtures",
+  "rules": { "banned_class_prefixes": ["dv-", "ao-"], "inline_style": "fail", "touch_min_px": 44 },
+  "entries": [
+    { "page": "bad", "url": "http://localhost:8732/bad.html", "viewports": ["1440x900"], "max_count": {".os-btn--primary": 1}, "must_have_text": ["Never shown"] },
+    { "page": "good", "url": "http://localhost:8732/good.html", "viewports": ["1440x900"], "max_count": {".os-btn--primary": 1} }
+  ]
+}

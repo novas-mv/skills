@@ -1,0 +1,8 @@
+{
+  "product": "fixtures",
+  "rules": { "banned_class_prefixes": ["dv-", "ao-"], "touch_min_px": 44 },
+  "entries": [
+    { "page": "good-vs-itself", "url": "http://localhost:8732/good.html", "mockup": "http://localhost:8732/good.html", "viewports": ["1440x900"], "max_diff_pct": 0.5 },
+    { "page": "bad-vs-good", "url": "http://localhost:8732/bad.html", "mockup": "http://localhost:8732/good.html", "viewports": ["1440x900"], "max_diff_pct": 0.5 }
+  ]
+}

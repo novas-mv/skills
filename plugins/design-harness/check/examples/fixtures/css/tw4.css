@@ -1,0 +1,13 @@
+/* Tailwind 4 shape: tokens in @layer theme on ":root, :host", then re-pointed on a body scope. */
+@layer theme {
+  :root, :host { --color-ink: #1a1d21; --color-canvas: #ffffff; --color-brand: #0b6e99; }
+}
+@layer base {
+  body.brand { --color-brand: #c2410c; --brand-soft: #fff1e8; --brand-line: var(--color-brand); }
+  body { margin: 0; font-family: sans-serif; color: var(--color-ink); background: var(--color-canvas); }
+}
+@layer components {
+  .tw-card { background: var(--brand-soft); border: 1px solid var(--brand-line); padding: 24px; }
+  .tw-title { color: var(--color-brand); font-size: 24px; }
+  .tw-stray { color: #7a3e9d; }
+}

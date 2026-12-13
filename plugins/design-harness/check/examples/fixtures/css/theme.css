@@ -1,0 +1,2 @@
+/* Stand-in design-system theme: tokens on a wrapper scope, like EC 2.0 on .ec. */
+.ds { --brand: #a9552f; --brand-bg: #fbefe8; }

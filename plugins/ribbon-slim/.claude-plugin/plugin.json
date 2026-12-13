@@ -1,0 +1,11 @@
+{
+  "name": "ribbon-slim",
+  "version": "0.1.0",
+  "description": "A trimmed fork of ribbon by Jay E (RoboNuggets, MIT): one row above the prompt with 5-dot 7D and 5H usage bars and the warm/cold cache chip, no label or fill, so it fits a narrow chat column. It draws alone and hides other rows there.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Jay E (original ribbon); trimmed by novas-mv",
+    "url": "https://github.com/robonuggets/ribbon"
+  },
+  "license": "MIT"
+}

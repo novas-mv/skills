@@ -1,0 +1,3 @@
+/* Page CSS that imports the theme and only uses var() of its tokens. */
+@import url("theme.css");
+.ds .note { color: var(--brand); background: var(--brand-bg); padding: 12px; }

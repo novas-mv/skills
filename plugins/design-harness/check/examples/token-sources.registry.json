@@ -1,0 +1,8 @@
+{
+  "product": "fixtures-token-sources",
+  "rules": { "token_scopes": [".ds"], "token_sources": ["/css/os.css", "/css/theme.css"], "inline_style": "fail" },
+  "entries": [
+    { "page": "scope-clean", "url": "http://localhost:8732/scope-clean.html", "viewports": ["1440x900"] },
+    { "page": "scope-own-token", "url": "http://localhost:8732/scope-own-token.html", "viewports": ["1440x900"] }
+  ]
+}

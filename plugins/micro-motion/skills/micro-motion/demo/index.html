@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>micro-motion check page</title>
+<style>
+:root {
+  --slow: 1;
+  --dur-instant: calc(100ms * var(--slow));
+  --dur-fast: calc(150ms * var(--slow));
+  --dur-base: calc(220ms * var(--slow));
+  --dur-slow: calc(320ms * var(--slow));
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --spring-snappy: linear(0, 0.029, 0.098, 0.191, 0.284, 0.39, 0.484, 0.579, 0.658, 0.734, 0.793, 0.848, 0.89, 0.926, 0.952, 0.974, 0.989, 1.001, 1.009, 1.013, 1.016, 1.017, 1.017, 1.017, 1.015, 1.014, 1.012, 1.01, 1.008, 1.007, 1.005, 1.004, 1.003, 1.002, 1.002, 1.001, 1.001, 1, 1, 1, 1);
+  --spring-snappy-dur: calc(420ms * var(--slow));
+  --spring-gentle: linear(0, 0.021, 0.071, 0.133, 0.204, 0.278, 0.359, 0.431, 0.499, 0.562, 0.624, 0.676, 0.722, 0.763, 0.798, 0.832, 0.859, 0.882, 0.903, 0.92, 0.934, 0.946, 0.956, 0.965, 0.971, 0.977, 0.982, 0.986, 0.989, 0.991, 0.993, 0.995, 0.996, 0.997, 0.998, 0.999, 0.999, 0.999, 1, 1, 1);
+  --spring-gentle-dur: calc(490ms * var(--slow));
+  --spring-bouncy: linear(0, 0.088, 0.27, 0.506, 0.739, 0.936, 1.075, 1.164, 1.201, 1.197, 1.167, 1.122, 1.074, 1.03, 0.995, 0.973, 0.961, 0.959, 0.963, 0.971, 0.981, 0.99, 0.998, 1.004, 1.007, 1.008, 1.008, 1.007, 1.005, 1.003, 1.001, 1, 0.999, 0.998, 0.998, 0.998, 0.999, 0.999, 1, 1, 1);
+  --spring-bouncy-dur: calc(830ms * var(--slow));
+  --motion-distance: 1;
+
+  --bg: #f6f5f2; --surface: #fff; --text: #1c1b19; --muted: #6b6862; --line: #e3e0da; --accent: #2f5bea; --on-accent: #fff; --ok: #17803f;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151513; --surface: #1f1e1c; --text: #eceae5; --muted: #9a968f; --line: #33312d; --accent: #7a9bff; --on-accent: #10131f; --ok: #5fd08a; }
+}
+/* Reduced motion: real OS setting or the switch on this page. */
+@media (prefers-reduced-motion: reduce) { :root:not(.force-full) { --motion-distance: 0; } }
+:root.rm { --motion-distance: 0; }
+
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+  padding: 12px 24px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header h1 { font-size: 22px; line-height: 1.2; margin: 0 auto 0 0; }
+header label { display: flex; gap: 6px; align-items: center; color: var(--muted); cursor: pointer; }
+main { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding: 24px; max-width: 1200px; margin: 0 auto; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-height: 180px; position: relative; overflow: hidden; }
+.card h2 { font-size: 17px; margin: 0 0 4px; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.card.wide { grid-column: 1 / -1; }
+button { font: inherit; color: inherit; }
+
+.btn { border: 0; border-radius: 8px; padding: 8px 14px; background: var(--accent); color: var(--on-accent); cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+.btn:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
+.btn:active { transform: scale(0.97); transition-duration: var(--dur-instant); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn.ghost:hover { background: var(--bg); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* Curve race */
+.race { display: grid; gap: 6px; margin-top: 8px; }
+.lane { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.track { position: relative; height: 18px; border-radius: 9px; background: var(--bg); }
+.dot { position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+
+/* 2 Toggle */
+.switch { width: 46px; height: 26px; border-radius: 13px; border: 0; padding: 3px; background: var(--line); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out); }
+.switch .thumb { display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .25);
+  transition: transform var(--spring-snappy-dur) var(--spring-snappy); }
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"] .thumb { transform: translateX(20px); }
+:root.rm .switch .thumb { transition-duration: var(--dur-fast); transition-timing-function: var(--ease-out); }
+
+/* 3 Menu */
+.menu-wrap { position: relative; display: inline-block; }
+.menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 160px; padding: 4px; margin: 0; list-style: none; z-index: 2;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / .12);
+  transform-origin: top left; transition: opacity var(--dur-fast) var(--ease-in), transform var(--dur-fast) var(--ease-in); }
+.menu[data-state="closed"] { opacity: 0; transform: scale(0.96) translateY(calc(-4px * var(--motion-distance))); pointer-events: none; }
+.menu[data-state="open"] { opacity: 1; transform: none; transition-duration: var(--dur-base); transition-timing-function: var(--ease-out); }
+:root.rm .menu[data-state="closed"] { transform: none; }
+.menu li { padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.menu li:hover { background: var(--bg); }
+
+/* 4 Modal */
+dialog { border: 1px solid var(--line); border-radius: 14px; padding: 20px; width: min(360px, 90vw); background: var(--surface); color: var(--text);
+  opacity: 0; transform: translateY(calc(8px * var(--motion-distance))) scale(calc(1 - 0.04 * var(--motion-distance)));
+  transition: opacity var(--dur-base) var(--ease-in), transform var(--dur-base) var(--ease-in), overlay var(--dur-base) allow-discrete, display var(--dur-base) allow-discrete; }
+dialog[open] { opacity: 1; transform: none; transition-duration: var(--dur-slow); transition-timing-function: var(--ease-out); }
+@starting-style { dialog[open] { opacity: 0; transform: translateY(calc(8px * var(--motion-distance))) scale(calc(1 - 0.04 * var(--motion-distance))); } }
+dialog::backdrop { background: rgb(0 0 0 / 0); transition: background-color var(--dur-base) var(--ease-out), overlay var(--dur-base) allow-discrete, display var(--dur-base) allow-discrete; }
+dialog[open]::backdrop { background: rgb(0 0 0 / 0.4); }
+@starting-style { dialog[open]::backdrop { background: rgb(0 0 0 / 0); } }
+
+/* 5 Sheet (inside its card) */
+.sheet { position: absolute; inset: 0 0 0 auto; width: 70%; background: var(--surface); border-left: 1px solid var(--line); padding: 16px; z-index: 3;
+  box-shadow: -8px 0 24px rgb(0 0 0 / .1); transform: translateX(105%); transition: transform var(--dur-base) var(--ease-in); }
+.sheet[data-state="open"] { transform: none; transition: transform var(--spring-gentle-dur) var(--spring-gentle); }
+:root.rm .sheet { transform: none; opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) linear; }
+:root.rm .sheet[data-state="open"] { opacity: 1; pointer-events: auto; }
+
+/* 6 Toast */
+.toasts { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.toast { padding: 8px 12px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 13px;
+  animation: toast-in var(--dur-base) var(--ease-out) both; }
+.toast[data-leaving] { animation: toast-out var(--dur-fast) var(--ease-in) both; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(calc(100% * var(--motion-distance))); } }
+@keyframes toast-out { to { opacity: 0; transform: scale(0.96); } }
+
+/* 7 List */
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.list li { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.list li button { border: 0; background: none; color: var(--muted); cursor: pointer; }
+
+/* 8 Tabs */
+.tabs { position: relative; display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { border: 0; background: none; padding: 8px 12px; cursor: pointer; color: var(--muted); transition: color var(--dur-fast) var(--ease-out); }
+.tabs button[aria-selected="true"] { color: var(--text); }
+.tabs .indicator { position: absolute; bottom: -1px; left: 0; height: 2px; width: 1px; background: var(--accent); transform-origin: left;
+  transform: translateX(var(--x, 0)) scaleX(var(--w, 0)); transition: transform var(--spring-snappy-dur) var(--spring-snappy); }
+.tab-panel { padding-top: 12px; color: var(--muted); font-size: 13px; }
+
+/* 9 Accordion */
+.acc-trigger { display: flex; justify-content: space-between; width: 100%; padding: 8px 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.chevron { transition: transform var(--dur-base) var(--ease-out); }
+.acc-trigger[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+.panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-base) var(--ease-in); }
+.panel > div { overflow: hidden; color: var(--muted); font-size: 13px; }
+.acc-trigger[aria-expanded="true"] + .panel { grid-template-rows: 1fr; transition-duration: var(--dur-slow); transition-timing-function: var(--ease-out); }
+
+/* 10 Copy */
+.copy { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.copy .icon { grid-area: 1 / 1; transition: opacity var(--dur-fast) var(--ease-out), transform var(--spring-snappy-dur) var(--spring-snappy); }
+.copy .check { opacity: 0; transform: scale(0.8); color: var(--ok); }
+.copy[data-done] .check { opacity: 1; transform: none; }
+.copy[data-done] .clip { opacity: 0; transform: scale(0.8); }
+
+/* Shake */
+.field { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); width: 160px; transition: border-color var(--dur-fast) var(--ease-out); }
+.field[data-error] { border-color: #d64545; animation: shake calc(300ms * var(--slow)) var(--ease-in-out); }
+:root.rm .field[data-error] { animation: none; }
+@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ── Calm dialect (tokens.md → Calm). Same markup, calm values and bans. ── */
+:root.calm {
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);      /* settle */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);       /* exit */
+  --dur-instant: calc(140ms * var(--slow));
+  --dur-fast: calc(120ms * var(--slow));
+  --dur-base: calc(240ms * var(--slow));
+  --dur-slow: calc(240ms * var(--slow));
+  --spring-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --spring-snappy-dur: calc(240ms * var(--slow));
+  --spring-gentle: cubic-bezier(0.32, 0.72, 0, 1);
+  --spring-gentle-dur: calc(380ms * var(--slow));
+  --spring-bouncy: cubic-bezier(0.2, 0, 0, 1);
+  --spring-bouncy-dur: calc(240ms * var(--slow));
+}
+:root.calm .btn:active { transform: none; }
+:root.calm .menu { transform: none; clip-path: inset(0 0 100% 0); opacity: 1;
+  transition: clip-path calc(240ms * var(--slow)) var(--ease-in) calc(100ms * var(--slow)), opacity calc(100ms * var(--slow)) var(--ease-in); }
+:root.calm .menu[data-state="closed"] { transform: none; opacity: 0; }
+:root.calm .menu[data-state="open"] { clip-path: inset(0); opacity: 1;
+  transition: clip-path calc(340ms * var(--slow)) var(--ease-out), opacity calc(200ms * var(--slow)) var(--ease-out) calc(120ms * var(--slow)); }
+:root.calm dialog { transform: translateY(calc(4px * var(--motion-distance))); }
+:root.calm dialog[open] { transform: none; transition-duration: calc(240ms * var(--slow)); }
+@starting-style { :root.calm dialog[open] { opacity: 0; transform: translateY(calc(4px * var(--motion-distance))); } }
+:root.calm dialog:not([open]) { transition-duration: calc(168ms * var(--slow)); }
+:root.calm .sheet { transition: transform calc(266ms * var(--slow)) var(--ease-in); }
+:root.calm .sheet[data-state="open"] { transition: transform calc(380ms * var(--slow)) cubic-bezier(0.32, 0.72, 0, 1); }
+:root.calm .toast { animation-name: calm-in; animation-duration: calc(240ms * var(--slow)); }
+:root.calm .toast[data-leaving] { animation-name: calm-out; animation-duration: calc(168ms * var(--slow)); }
+@keyframes calm-in { from { opacity: 0; } }
+@keyframes calm-out { to { opacity: 0; } }
+:root.calm .copy .check { transform: scale(0.6); }
+:root.calm .copy[data-done] .check { transform: none; }
+:root.calm .copy[data-done] .clip { transform: none; }
+.calm-note { display: none; font-size: 12px; color: var(--muted); }
+:root.calm .calm-note { display: inline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>micro-motion check page</h1>
+  <label><input type="checkbox" id="slow"> Slow motion (5x)</label>
+  <label><input type="checkbox" id="rm"> Reduced motion</label>
+  <label><input type="checkbox" id="calm"> Calm dialect</label>
+</header>
+<main>
+  <section class="card wide">
+    <h2>Curves</h2>
+    <p>Same distance, each token's own duration. Run it with slow motion on to see the shape. <span class="calm-note">Calm: settle, exit, edge and standard curves.</span></p>
+    <button class="btn" id="race-go">Run</button>
+    <div class="race" id="race"></div>
+  </section>
+
+  <section class="card">
+    <h2>1. Button press</h2>
+    <p>Hold the mouse down. Scale 0.97, 100 ms, ease-out.</p>
+    <div class="row"><button class="btn">Save changes</button><button class="btn ghost">Cancel</button></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Toggle</h2>
+    <p>Snappy spring. Double-click fast: it turns around mid-way.</p>
+    <div class="row"><button class="switch" role="switch" aria-checked="false" aria-label="Notifications"><span class="thumb"></span></button> Notifications</div>
+  </section>
+
+  <section class="card">
+    <h2>3. Menu</h2>
+    <p>Opens from the button corner in 220 ms. Closes in 150 ms.</p>
+    <div class="menu-wrap">
+      <button class="btn ghost" id="menu-btn" aria-haspopup="menu" aria-expanded="false">Options ▾</button>
+      <ul class="menu" id="menu" role="menu" data-state="closed"><li role="menuitem">Rename</li><li role="menuitem">Duplicate</li><li role="menuitem">Archive</li></ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Modal</h2>
+    <p>320 ms in, 220 ms out. No slide from off-screen.</p>
+    <button class="btn" id="modal-btn">Open dialog</button>
+    <dialog id="modal"><h2 style="margin-top:0;font-size:16px">Delete project?</h2><p style="color:var(--muted)">This removes it for everyone.</p>
+      <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-close>Delete</button></div></dialog>
+  </section>
+
+  <section class="card" id="sheet-card">
+    <h2>5. Sheet</h2>
+    <p>Gentle spring in, ease-in out.</p>
+    <button class="btn" id="sheet-btn">Open sheet</button>
+    <aside class="sheet" id="sheet" data-state="closed"><strong>Filters</strong><p>Panel content.</p><button class="btn ghost" id="sheet-close">Close</button></aside>
+  </section>
+
+  <section class="card">
+    <h2>6. Toast</h2>
+    <p>In from the edge, out with a fade. Others close the gap.</p>
+    <button class="btn" id="toast-btn">Show toast</button>
+    <ul class="toasts" id="toasts" aria-live="polite"></ul>
+  </section>
+
+  <section class="card">
+    <h2>7. List add and remove</h2>
+    <p>FLIP with snappy spring. Siblings never animate height.</p>
+    <div class="row" style="margin-bottom:10px"><button class="btn" id="add">Add</button><button class="btn ghost" id="shuffle">Shuffle</button></div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <section class="card">
+    <h2>8. Tabs</h2>
+    <p>One indicator moves. Panel cross-fades.</p>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true">Overview</button><button role="tab" aria-selected="false">Activity</button><button role="tab" aria-selected="false">Settings and access</button>
+      <span class="indicator" id="indicator"></span>
+    </div>
+    <div class="tab-panel" id="tab-panel">Overview content.</div>
+  </section>
+
+  <section class="card">
+    <h2>9. Accordion</h2>
+    <p>grid-template-rows 0fr → 1fr. No height measuring.</p>
+    <button class="acc-trigger" aria-expanded="false">What is included? <span class="chevron">▾</span></button>
+    <div class="panel"><div>Every plan includes unlimited projects, version history and two-factor sign-in. Paid plans add roles and audit logs.</div></div>
+    <button class="acc-trigger" aria-expanded="false">Can I cancel? <span class="chevron">▾</span></button>
+    <div class="panel"><div>Yes, any time from Settings.</div></div>
+  </section>
+
+  <section class="card">
+    <h2>10. Copy / success, and error shake</h2>
+    <p>Icon swap in place. Shake only on a failed submit.</p>
+    <div class="row">
+      <button class="copy" id="copy" aria-label="Copy link"><span class="icon clip">⧉</span><span class="icon check">✓</span></button>
+      <span class="sr" aria-live="polite" id="copy-live"></span>
+      <input class="field" id="field" placeholder="Email">
+      <button class="btn ghost" id="submit">Submit</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const root = document.documentElement;
+const slowF = () => (document.getElementById("slow").checked ? 5 : 1);
+const reduced = () => root.classList.contains("rm") || (matchMedia("(prefers-reduced-motion: reduce)").matches && !root.classList.contains("force-full"));
+const cssVar = n => getComputedStyle(root).getPropertyValue(n).trim();
+
+const calm = () => root.classList.contains("calm");
+document.getElementById("calm").addEventListener("change", e => { root.classList.toggle("calm", e.target.checked); buildRace(); });
+document.getElementById("slow").addEventListener("change", e => root.style.setProperty("--slow", e.target.checked ? 5 : 1));
+const rmBox = document.getElementById("rm");
+rmBox.checked = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const syncRm = () => { root.classList.toggle("rm", rmBox.checked); root.classList.toggle("force-full", !rmBox.checked); };
+rmBox.addEventListener("change", syncRm); syncRm();
+
+// Curve race
+const lanes = [
+  ["ease-out", "--ease-out", 220], ["ease-in", "--ease-in", 220], ["ease-in-out", "--ease-in-out", 220],
+  ["linear", null, 220], ["spring snappy", "--spring-snappy", 420], ["spring gentle", "--spring-gentle", 490], ["spring bouncy", "--spring-bouncy", 830],
+];
+const calmLanes = [
+  ["settle", "cubic-bezier(0.2, 0, 0, 1)", 240], ["exit", "cubic-bezier(0.4, 0, 1, 1)", 168],
+  ["edge", "cubic-bezier(0.32, 0.72, 0, 1)", 380], ["standard", "cubic-bezier(0.4, 0, 0.2, 1)", 240],
+];
+const race = document.getElementById("race");
+let activeLanes = lanes;
+function buildRace() {
+  activeLanes = calm() ? calmLanes : lanes;
+  race.innerHTML = activeLanes.map(([n]) => `<div class="lane"><span>${n}</span><div class="track"><span class="dot"></span></div></div>`).join("");
+  raceOut = false;
+}
+let raceOut = false;
+buildRace();
+document.getElementById("race-go").onclick = () => {
+  raceOut = !raceOut;
+  race.querySelectorAll(".track").forEach((t, i) => {
+    const dot = t.firstElementChild, dist = t.clientWidth - 18, [, v, ms] = activeLanes[i];
+    const from = raceOut ? 0 : dist, to = raceOut ? dist : 0;
+    dot.getAnimations().forEach(a => a.cancel());
+    dot.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }],
+      { duration: ms * slowF(), easing: !v ? "linear" : v.startsWith("--") ? cssVar(v) : v, fill: "forwards" });
+  });
+};
+
+// 2 Toggle
+document.querySelectorAll(".switch").forEach(s => s.onclick = () => s.setAttribute("aria-checked", s.getAttribute("aria-checked") !== "true"));
+
+// 3 Menu
+const menuBtn = document.getElementById("menu-btn"), menu = document.getElementById("menu");
+const setMenu = open => { menu.dataset.state = open ? "open" : "closed"; menuBtn.setAttribute("aria-expanded", open); };
+menuBtn.onclick = e => { e.stopPropagation(); setMenu(menu.dataset.state !== "open"); };
+document.addEventListener("click", () => setMenu(false));
+document.addEventListener("keydown", e => e.key === "Escape" && setMenu(false));
+
+// 4 Modal
+const modal = document.getElementById("modal");
+document.getElementById("modal-btn").onclick = () => modal.showModal();
+modal.querySelectorAll("[data-close]").forEach(b => b.onclick = () => modal.close());
+
+// 5 Sheet
+const sheet = document.getElementById("sheet");
+document.getElementById("sheet-btn").onclick = () => { sheet.dataset.state = "open"; document.getElementById("sheet-close").focus({ preventScroll: true }); };
+document.getElementById("sheet-close").onclick = () => { sheet.dataset.state = "closed"; document.getElementById("sheet-btn").focus({ preventScroll: true }); };
+
+// 6 Toast (with FLIP for the stack)
+const toasts = document.getElementById("toasts");
+let toastN = 0;
+document.getElementById("toast-btn").onclick = () => {
+  const li = document.createElement("li");
+  li.className = "toast"; li.textContent = `Saved draft ${++toastN}`;
+  flip(toasts, () => toasts.append(li));
+  setTimeout(() => {
+    li.dataset.leaving = "";
+    li.addEventListener("animationend", () => flip(toasts, () => li.remove()), { once: true });
+  }, 2500 * slowF());
+};
+
+// 7 List with FLIP
+function flip(list, change) {
+  const first = new Map([...list.children].map(el => [el, el.getBoundingClientRect()]));
+  change();
+  if (reduced()) return;
+  for (const el of list.children) {
+    const a = first.get(el); if (!a) continue;
+    const b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+    if (dx || dy) el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }],
+      { duration: (calm() ? 240 : 420) * slowF(), easing: cssVar("--spring-snappy") });
+  }
+}
+const list = document.getElementById("list");
+let itemN = 0;
+function makeItem() {
+  const li = document.createElement("li");
+  li.innerHTML = `<span>Task ${++itemN}</span><button aria-label="Remove">✕</button>`;
+  li.querySelector("button").onclick = () => {
+    const out = li.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: reduced() || calm() ? "none" : "scale(0.98)" }],
+      { duration: 150 * slowF(), easing: cssVar("--ease-in"), fill: "forwards" });
+    out.onfinish = () => flip(list, () => li.remove());
+  };
+  return li;
+}
+for (let i = 0; i < 3; i++) list.append(makeItem());
+document.getElementById("add").onclick = () => {
+  const li = makeItem();
+  flip(list, () => list.prepend(li));
+  li.animate([{ opacity: 0, transform: reduced() || calm() ? "none" : "scale(0.98)" }, { opacity: 1, transform: "none" }],
+    { duration: 220 * slowF(), easing: cssVar("--ease-out") });
+};
+document.getElementById("shuffle").onclick = () => flip(list, () => {
+  [...list.children].sort(() => Math.random() - 0.5).forEach(li => list.append(li));
+});
+
+// 8 Tabs
+const tabs = document.getElementById("tabs"), indicator = document.getElementById("indicator"), panel = document.getElementById("tab-panel");
+const moveIndicator = t => { indicator.style.setProperty("--x", t.offsetLeft + "px"); indicator.style.setProperty("--w", t.offsetWidth); };
+tabs.querySelectorAll("[role=tab]").forEach(t => t.onclick = () => {
+  tabs.querySelectorAll("[role=tab]").forEach(o => o.setAttribute("aria-selected", o === t));
+  moveIndicator(t);
+  panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 * slowF(), easing: cssVar("--ease-out") });
+  panel.textContent = `${t.textContent} content.`;
+});
+indicator.style.transition = "none"; moveIndicator(tabs.querySelector("[aria-selected=true]"));
+requestAnimationFrame(() => requestAnimationFrame(() => indicator.style.transition = ""));
+addEventListener("resize", () => moveIndicator(tabs.querySelector("[aria-selected=true]")));
+
+// 9 Accordion
+document.querySelectorAll(".acc-trigger").forEach(b => b.onclick = () => b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true"));
+
+// 10 Copy and shake
+const copy = document.getElementById("copy");
+let copyT;
+copy.onclick = () => {
+  copy.dataset.done = ""; document.getElementById("copy-live").textContent = "Copied";
+  clearTimeout(copyT); copyT = setTimeout(() => { delete copy.dataset.done; document.getElementById("copy-live").textContent = ""; }, 1500 * slowF());
+};
+const field = document.getElementById("field");
+document.getElementById("submit").onclick = () => {
+  delete field.dataset.error; void field.offsetWidth;
+  if (!field.value.includes("@")) field.dataset.error = "";
+};
+field.oninput = () => delete field.dataset.error;
+</script>
+</body>
+</html>

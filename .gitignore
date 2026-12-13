@@ -1,0 +1,6 @@
+plugins/*/evals/results/
+node_modules/
+.claude-plugin/types/
+plugins/*/.claude-plugin/types/
+.DS_Store
+animations/

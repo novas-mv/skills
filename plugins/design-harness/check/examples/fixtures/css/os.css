@@ -1,0 +1,8 @@
+/* Minimal stand-in for the os-ds stylesheets, enough for the good/bad fixtures. */
+:root { --surface: #ffffff; --ink: #1f2933; --accent: #2563eb; --on-accent: #ffffff; --line: #d9dee5;
+  --text-sm: 14px; --text-base: 16px; --text-2xl: 28px; }
+html, body { margin: 0; background: var(--surface); color: var(--ink); font: var(--text-base)/1.5 system-ui, sans-serif; }
+.os-card { margin: 32px; padding: 24px; border: 1px solid var(--line); background: var(--surface); }
+.os-page-head__title { font-size: var(--text-2xl); margin: 0 0 12px; }
+.os-btn { display: inline-block; padding: 12px 18px; font-size: var(--text-base); text-decoration: none; }
+.os-btn--primary { background: var(--accent); color: var(--on-accent); }

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Design PM + harness: the cycle</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#0e0f14;--dim:#4a4d59;--mute:#8a8d99;--line:rgba(14,15,20,.10);--ln:#8a82a3;--violet:#7a4fc0;--rust:#d1613a}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;padding:48px 56px}
+.eyebrow{font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+h1{font:300 42px/1.05 Archivo,sans-serif;font-stretch:95%;margin:12px 0 6px}
+.lede{color:var(--dim);max-width:700px}
+.wrap{display:grid;grid-template-columns:600px 1fr;gap:56px;align-items:center;margin-top:28px}
+.ring{position:relative;width:600px;height:600px}
+.ring>svg.bg{position:absolute;inset:0}
+.node{position:absolute;width:120px;margin-left:-60px;margin-top:-20px;text-align:center;cursor:pointer}
+.dot{width:40px;height:40px;border-radius:50%;margin:0 auto;background:#fff;border:1.5px solid var(--ln);display:grid;place-items:center;font:500 12px 'JetBrains Mono',monospace;color:var(--mute);transition:.4s}
+.node.done .dot{border-color:var(--violet);color:var(--violet)}
+.node.on .dot{background:var(--violet);border-color:var(--violet);color:#fff;transform:scale(1.18)}
+.node.you .dot{border-color:var(--rust);color:var(--rust)}
+.node.you.on .dot{background:var(--rust);color:#fff}
+.lbl{font:500 12px/1.25 Inter;color:var(--mute);margin-top:6px;transition:.4s}
+.node.on .lbl,.node.done .lbl{color:var(--fg)}
+.center{position:absolute;left:150px;top:150px;width:300px;height:300px;border-radius:50%;background:#fafafc;border:1px solid var(--line);display:grid;place-items:center;padding:40px}
+.center svg{width:220px}
+.num{font:500 12px 'JetBrains Mono',monospace;color:var(--rust)}
+.who{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-left:10px}
+h2{font:400 32px/1.1 Archivo;font-stretch:95%;margin:8px 0 12px}
+.copy p{color:var(--dim);max-width:560px}
+code{font:12.5px 'JetBrains Mono',monospace;color:var(--violet)}
+.ex{margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:580px}
+.ex-h{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:9px 14px;border-bottom:1px solid var(--line);background:#fafafc}
+.ex pre{font:12.5px/1.6 'JetBrains Mono',monospace;padding:14px;white-space:pre-wrap;color:var(--fg);margin:0}
+.ok{color:#2f8f5b}.bad{color:var(--rust)}.v{color:var(--violet)}.m{color:var(--mute)}
+.fade{animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.ctrl{display:flex;gap:10px;margin-top:22px;align-items:center;font:500 12px 'JetBrains Mono',monospace;color:var(--mute)}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--fg)}
+.lane{fill:none;stroke:var(--line);stroke-width:1.5}
+</style></head><body>
+<div class="eyebrow">Design PM · Design harness</div>
+<h1>One issue, all the way round</h1>
+<p class="lede">The example follows one issue, <b>#412 Bookings page: new date picker</b>, through every step. You make the design decisions. Sessions do the rest, many at the same time.</p>
+
+<div class="wrap">
+  <div class="ring" id="ring">
+    <svg class="bg" viewBox="0 0 600 600"><circle cx="300" cy="300" r="230" fill="none" stroke="rgba(14,15,20,.10)" stroke-width="2"/>
+    <circle id="prog" cx="300" cy="300" r="230" fill="none" stroke="#7a4fc0" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 300 300)" style="transition:stroke-dashoffset .7s ease"/></svg>
+    <div class="center"><div id="art"></div></div>
+  </div>
+  <div>
+    <div class="copy" id="copy"></div>
+    <div class="ctrl"><button id="play">Pause</button><button id="prev">Back</button><button id="next">Next</button><span>Click a step to jump to it</span></div>
+  </div>
+</div>
+
+<script>
+const L='#8a82a3',V='#7a4fc0',T='#9163CF',R='#d1613a';
+const svg=b=>`<svg viewBox="0 0 200 128" fill="none" stroke="${L}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const S=[
+{l:'Backlog',w:'hub',t:'The hub picks up the backlog',p:'The design PM hub reads the issues, sorts them and picks the next ones.',
+ eh:'Hub status',e:`<span class="m">Design queue</span>
+<span class="v">▶ #412 Bookings page: new date picker</span>   next
+  #415 Invoice list: empty state       waiting
+  #418 Settings: team roles            waiting`,
+ a:svg(`<rect x="40" y="8" width="120" height="112" rx="10"/>${[0,1,2,3].map(i=>`<rect x="52" y="${20+i*24}" width="96" height="16" rx="4" ${i==0?`fill="${T}" fill-opacity=".2" stroke="${V}"`:`fill="${L}" fill-opacity=".05"`}/><path d="M60 ${28+i*24}h${i==0?44:32}" stroke-width="1" ${i==0?`stroke="${V}"`:''}/>`).join('')}`)},
+{l:'Design session',w:'session',t:'One design session per issue',p:'The hub starts a design session for #412. The session takes a screenshot of the current page and draws two mockups. <a href="design-session.html" style="color:#7a4fc0">See inside the design session →</a>',
+ eh:'Design session #412',e:`Current:  bookings-now.png
+Option A: <span class="v">inline calendar</span>  mockup-a.html
+Option B: <span class="v">date chips + "More dates"</span>  mockup-b.html`,
+ a:svg(`<rect x="24" y="20" width="68" height="88" rx="8"/><path d="M24 34h68M34 50h40M34 62h48" stroke-width="1"/><rect x="108" y="20" width="68" height="88" rx="8" fill="${T}" fill-opacity=".2" stroke="${V}"/><path d="M108 34h68" stroke="${V}"/><rect x="118" y="44" width="48" height="24" rx="4" stroke="${V}"/><path d="M118 80h40" stroke="${V}" stroke-width="1"/>`)},
+{l:'You decide',w:'you',you:1,t:'You pick the design',p:'You see the current page and both mockups side by side. You choose one or comment. Nothing goes forward without your yes.',
+ eh:'Your answer',e:`<span class="bad">You:</span> "B. Make the chips bigger on mobile."
+Session updates mockup B, shows it again.
+<span class="bad">You:</span> "Yes, lock it."`,
+ a:svg(`<rect x="20" y="24" width="72" height="80" rx="8"/><rect x="108" y="24" width="72" height="80" rx="8" fill="${T}" fill-opacity=".2" stroke="${V}"/><circle cx="168" cy="28" r="14" fill="${R}" stroke="none"/><path d="M161 28l5 5 9-10" stroke="#fff" stroke-width="2"/><path d="M30 44h48M30 58h36M118 44h48M118 58h36" stroke-width="1"/>`)},
+{l:'Lock',w:'harness',t:'The mockup is locked',p:'First a check that writes nothing. If it passes, the real lock saves the screenshots and adds the page to the registry.',
+ eh:'Terminal',e:`$ node lock.mjs bookings --check-only
+<span class="ok">✓ pass</span>  rules ok, nothing written
+$ node lock.mjs bookings
+<span class="ok">✓ locked</span>  locked/bookings/desktop.png, mobile.png
+<span class="v">+ registry: bookings</span>`,
+ a:svg(`<rect x="36" y="10" width="112" height="84" rx="8"/><path d="M36 26h112"/><path d="M48 44h60M48 58h80M48 72h44" stroke-width="1"/><rect x="120" y="70" width="48" height="44" rx="8" fill="${T}" fill-opacity=".2" stroke="${V}"/><path d="M132 70v-8a12 12 0 0 1 24 0v8" stroke="${V}"/><circle cx="144" cy="90" r="4" fill="${V}" stroke="none"/><path d="M144 94v8" stroke="${V}"/>`)},
+{l:'Build issue',w:'hub',t:'The decision becomes a build issue',p:'The hub writes your decision on the tracker and makes a build-ready issue that links to the locked design.',
+ eh:'Tracker comment on #412',e:`<b>Decision locked:</b> Option B, date chips.
+Chips 44px tall on mobile.
+Reference: registry entry <span class="v">bookings</span>
+Status: <span class="v">ready to build</span>`,
+ a:svg(`<rect x="50" y="8" width="100" height="112" rx="8"/><path d="M64 26h56M64 40h72M64 54h48" stroke-width="1"/><rect x="64" y="70" width="72" height="34" rx="6" fill="${T}" fill-opacity=".2" stroke="${V}"/><path d="M74 87h30" stroke="${V}"/><path d="M114 82l8 5-8 5" stroke="${V}"/>`)},
+{l:'Build',w:'sessions',t:'Many build sessions at once',p:'A build session starts for #412, beside sessions for other issues: 10, 30 or more. Each check run gets its own folder and its own browser, so runs never write over each other.',
+ eh:'Sessions now',e:`<span class="v">● build #412 bookings</span>   /tmp/check-a91f  browser 1
+● build #415 invoices     /tmp/check-3c07  browser 2
+● build #418 settings     /tmp/check-e55b  browser 3
+<span class="m">  … one folder and one browser per run</span>`,lanes:1},
+{l:'Check',w:'harness',t:'Every build is checked',p:'run.mjs checks the page rules and compares the page to the locked screenshot. If it fails, the report says why. The session fixes the problem and checks again.',
+ eh:'run.mjs report',e:`$ node run.mjs bookings
+<span class="bad">✗ fail</span>  unknown class "chip-lg" (not in the design system)
+<span class="m">  … session fixes it …</span>
+$ node run.mjs bookings
+<span class="ok">✓ pass</span>  rules ok · screenshot diff 1.8%`,lanes:2},
+{l:'Verify',w:'session',t:'A second session verifies',p:'A separate session runs the check again itself. A pass is only the minimum. It also compares the page to the mockup and tests it end to end.',
+ eh:'Verifier report',e:`run.mjs        <span class="ok">✓ pass</span> (rerun by verifier)
+Looks like B?  <span class="ok">✓ yes</span>, desktop + mobile
+Book a date    <span class="ok">✓ works</span> end to end
+Verdict: <span class="v">ready for MR</span>`,
+ a:svg(`<rect x="30" y="12" width="104" height="96" rx="8"/><path d="M30 28h104"/><path d="M42 44h56M42 58h72M42 72h40" stroke-width="1"/><circle cx="132" cy="80" r="24" fill="${T}" fill-opacity=".2" stroke="${V}"/><path d="M149 97l20 20" stroke="${V}" stroke-width="3"/>`)},
+{l:'MR + merge',w:'session',t:'Review, then merge',p:'The build session opens a merge request. A separate review session reviews it. If the review is clean, it is merged and the hub marks #412 done.',
+ eh:'Merge request',e:`MR !231  Bookings: date chips (#412)
+Review session   <span class="ok">✓ clean</span>
+<span class="ok">✓ merged</span>   hub: #412 → done
+<span class="m">Back to the backlog: #415 is next ↻</span>`,
+ a:svg(`<circle cx="50" cy="28" r="10"/><circle cx="50" cy="100" r="10"/><circle cx="150" cy="64" r="14" fill="${V}" stroke="none"/><path d="M144 64l4 4 8-9" stroke="#fff" stroke-width="2"/><path d="M50 38v52"/><path d="M50 38c0 26 40 26 86 26" stroke="${V}"/>`)}
+];
+const ring=document.getElementById('ring'),art=document.getElementById('art'),copy=document.getElementById('copy'),prog=document.getElementById('prog');
+const C=2*Math.PI*230;prog.style.strokeDasharray=C;prog.style.strokeDashoffset=C;
+S.forEach((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/S.length;const n=document.createElement('div');
+ n.className='node'+(s.you?' you':'');n.style.left=(300+230*Math.cos(a))+'px';n.style.top=(300+230*Math.sin(a))+'px';
+ n.innerHTML=`<div class="dot">${String(i+1).padStart(2,'0')}</div><div class="lbl">${s.l}</div>`;n.onclick=()=>go(i);ring.appendChild(n)});
+const nodes=[...ring.querySelectorAll('.node')];
+let cur=0,timer,playing=true,raf;
+function lanes(mode){
+  const N=5,ys=[...Array(N)].map((_,i)=>24+i*20);
+  art.innerHTML=`<svg viewBox="0 0 200 128">${ys.map(y=>`<path class="lane" d="M16 ${y}h150"/>`).join('')}
+  ${mode==2?`<rect x="118" y="10" width="2" height="104" fill="${V}" opacity=".35"/><text x="106" y="124" font-family="JetBrains Mono" font-size="7" fill="${V}">CHECK</text>`:''}
+  <circle cx="180" cy="64" r="11" fill="${T}" fill-opacity=".2" stroke="${V}" stroke-width="1.5"/><path d="M175 64l3 3 6-7" stroke="${V}" stroke-width="1.5" fill="none"/>
+  ${ys.map((y,i)=>`<g id="d${i}"><rect x="-5" y="${y-5}" width="10" height="10" rx="2.5" fill="${V}"/></g>`).join('')}</svg>`;
+  const sp=ys.map(()=>0.25+Math.random()*0.35),x=ys.map(()=>16+Math.random()*60),failed=ys.map(()=>false);
+  (function tick(){x.forEach((v,i)=>{let nx=v+sp[i];
+    if(mode==2&&i==0&&!failed[i]&&nx>=118){failed[i]=true;nx=16;}
+    if(nx>166){nx=16;failed[i]=false;}
+    x[i]=nx;const g=document.getElementById('d'+i);if(!g)return;
+    g.setAttribute('transform',`translate(${nx},0)`);g.firstChild.setAttribute('fill',(mode==2&&i==0&&failed[i])?R:V);
+  });raf=requestAnimationFrame(tick)})();
+}
+function go(i){cur=(i+S.length)%S.length;const s=S[cur];
+  nodes.forEach((n,k)=>{n.classList.toggle('on',k==cur);n.classList.toggle('done',k<cur)});
+  prog.style.strokeDashoffset=C*(1-cur/S.length);
+  cancelAnimationFrame(raf);
+  if(s.lanes)lanes(s.lanes);else art.innerHTML=s.a;
+  art.classList.remove('fade');void art.offsetWidth;art.classList.add('fade');
+  copy.innerHTML=`<div><span class="num">${String(cur+1).padStart(2,'0')} / ${String(S.length).padStart(2,'0')}</span><span class="who">${s.w}</span></div><h2>${s.t}</h2><p>${s.p}</p><div class="ex"><div class="ex-h">Example · ${s.eh}</div><pre>${s.e}</pre></div>`;
+  copy.classList.remove('fade');void copy.offsetWidth;copy.classList.add('fade');
+  clearTimeout(timer);if(playing)timer=setTimeout(()=>go(cur+1),s.lanes?7500:5500);}
+document.getElementById('play').onclick=e=>{playing=!playing;e.target.textContent=playing?'Pause':'Play';go(cur)};
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+go(0);
+</script></body></html>

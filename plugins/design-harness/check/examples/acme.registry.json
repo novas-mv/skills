@@ -1,0 +1,13 @@
+{
+  "product": "acme",
+  "rules": {
+    "banned_class_prefixes": ["ao-"],
+    "ignore_class_prefixes": ["mk-", "js-", "is-", "has-", "group", "peer", "engine-", "data-", "lucide"],
+    "exclude_selectors": [".profiler-results", "#mp-results"],
+    "inline_style": "warn",
+    "touch_min_px": 44
+  },
+  "entries": [
+    { "page": "quote-guest-items", "url": "http://localhost:8733/dives.html", "viewports": ["375x812", "1440x900"], "max_count": {".dv-btn--primary": 1} }
+  ]
+}

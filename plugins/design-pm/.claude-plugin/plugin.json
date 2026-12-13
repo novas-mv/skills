@@ -1,0 +1,7 @@
+{
+  "name": "design-pm",
+  "version": "0.4.0",
+  "description": "Design PM hub agent + playbook skill: run a design backlog with a human designer, walk decisions visually, and orchestrate design, build and independent verification sessions",
+  "author": { "name": "novas-mv" },
+  "keywords": ["design", "product-management", "orchestration", "sessions", "verification"]
+}

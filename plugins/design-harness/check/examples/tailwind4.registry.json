@@ -1,0 +1,8 @@
+{
+  "product": "tailwind4-fixtures",
+  "rules": { "inline_style": "fail", "token_sources": ["/css/tw4.css"] },
+  "entries": [
+    { "page": "tw4-tokens", "url": "http://localhost:8732/tw4-tokens.html", "viewports": ["1440x900"] },
+    { "page": "tw4-stray", "url": "http://localhost:8732/tw4-stray.html", "viewports": ["1440x900"] }
+  ]
+}

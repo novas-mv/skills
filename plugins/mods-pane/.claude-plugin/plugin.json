@@ -1,0 +1,1 @@
+{ "name": "mods-pane", "version": "0.1.0", "author": { "name": "novas-mv" }, "description": "One side pane for your mods: model-router switch and counts, Blast radius and Cache tax on/off, decision count. Also /router on|off|status.", "types": "./types/index.d.ts" }

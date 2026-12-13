@@ -1,0 +1,7 @@
+{
+  "name": "model-router",
+  "version": "0.1.0",
+  "description": "Jev sizes up each message; small jobs go to a smaller, cheaper model through one helper agent per size. OFF until you turn it on.",
+  "author": { "name": "novas-mv" },
+  "keywords": ["jev", "routing", "models", "cost"]
+}

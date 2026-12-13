@@ -1,0 +1,106 @@
+# novas-mv/skills
+
+Claude Code plugins from novas-mv: a design workflow, a few desktop-app mods and two motion
+skills. They come from real working sessions.
+
+| Plugin | What it gives you |
+|---|---|
+| [`design-pm`](plugins/design-pm) | The **design-pm-hub** agent and the **design-pm** skill. It runs a design backlog with a human designer who makes every decision. It shows each decision as a screenshot with numbered problems beside a mockup of the fix. It starts one design session per issue, a build session per locked decision, and a separate check session before any MR. |
+| [`design-harness`](plugins/design-harness) | Makes mockups in three layers: UX structure, UI shape, then the product's own styling. Checks a build against the locked mockup. design-pm needs it. |
+| [`session-board`](plugins/session-board) | Desktop app mod. Puts a status icon on each session title and adds a `/board` sorted by priority. |
+| [`decision-queue`](plugins/decision-queue) | Desktop app mod. `/decisions` lists every decision that waits on you: the ask, what changed, pictures and links. Buttons send your answer to the right session. |
+| [`jev`](plugins/jev) | Say "use Jev to sort these". Claude sends each text with typed questions to Jev on OpenRouter. Fast and almost free. |
+| [`model-router`](plugins/model-router) | Jev sizes each message and sends small jobs to a smaller model. OFF until you turn it on. |
+| [`mods-pane`](plugins/mods-pane) | Desktop app mod. One side pane (`/mods`) for the router switch, its counts and the decision count. |
+| [`micro-motion`](plugins/micro-motion) | Easing, duration and spring tokens plus 10 recipes for UI micro-interactions in CSS, Motion and GSAP. |
+| [`animated-site-modules`](plugins/animated-site-modules) | 30 animated website effects (scroll, hover, click, ambient) with when-to-use rules and re-theme recipes. |
+| [`ribbon-slim`](plugins/ribbon-slim) | Desktop app mod. One row of usage bars and a cache chip that fit a narrow chat column. |
+
+## Install
+
+Add the marketplace once:
+
+```bash
+claude plugin marketplace add novas-mv/skills
+```
+
+Then install what you need. For the design workflow:
+
+```bash
+claude plugin install design-pm@novas
+```
+
+```bash
+claude plugin install design-harness@novas
+```
+
+Other plugins install the same way: `claude plugin install <name>@novas`.
+Restart Claude Code after you install.
+
+## Get updates
+
+```bash
+claude plugin marketplace update novas && claude plugin update design-pm@novas
+```
+
+Restart Claude Code after you update.
+
+## How to use design-pm
+
+**What you need**
+
+- The Claude desktop app, in the Code tab. Only the desktop app can start sessions. In a
+  terminal the hub can plan, but you start each session yourself.
+- `design-pm` and `design-harness`. `session-board` is optional: it shows a status icon on
+  each session title.
+- A profile in the product repo at `.claude/design-pm-profile.md`. If there is none, the hub
+  copies the [template](plugins/design-pm/skills/design-pm/profiles/TEMPLATE.md) there and
+  fills it in with you.
+
+**Start it**
+
+- Open a session in the product repo.
+- Type `/design-pm:design-pm`, or say "Use the design-pm skill".
+- Give it your issues. Example: "design-pm: take #412, #415 and #420".
+- In a terminal: `claude --agent design-pm:design-pm-hub`, then your issues.
+
+**What happens next**
+
+1. The hub checks main first. If an issue is already shipped, it shows the proof and asks to
+   close the issue.
+2. Each open issue gets its own design session.
+3. The design session takes a screenshot of the current screen. It puts numbers on the problems
+   and shows a mockup of the fix next to the screenshot.
+4. The designer decides. When the designer says "lock", the session makes build-ready issues
+   and starts a build.
+5. The build runs in its own worktree and is checked against the locked mockup.
+6. A different session checks the build by eye and clicks through each flow.
+7. The hub asks before each MR.
+
+**Useful phrases**
+
+- "status check": shows all sessions and what each one waits on.
+- "what's next on the design queue": a list in priority order.
+- "resume the hub": continues after a break.
+
+## Jev and the model router
+
+`jev` needs an OpenRouter key in the macOS Keychain, never in a file:
+
+```bash
+security add-generic-password -a "$USER" -s openrouter-api-key -w
+```
+
+The router is OFF until you say "turn the model router on" or use `/router on`. While it is ON,
+every message you type goes through OpenRouter to TypeSafe, the company that makes Jev. Keep it
+OFF for private work.
+
+## Rules for this repo
+
+This repo is public. Never commit secrets, tokens, keys, real emails, client data, session ids
+or local paths. Use made-up names (Acme, `example.com`) in examples and tests.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). Third-party credits are in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

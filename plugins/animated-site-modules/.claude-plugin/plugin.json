@@ -1,0 +1,7 @@
+{
+  "name": "animated-site-modules",
+  "version": "0.1.0",
+  "description": "A reference library of 30 animated website effects (scroll, hover, click, ambient) with when-to-use rules, so designs pick the right motion and builds re-theme it fast",
+  "author": { "name": "novas-mv" },
+  "keywords": ["web-design", "animation", "motion", "scroll", "gsap", "reference"]
+}
