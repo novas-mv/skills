@@ -37,7 +37,8 @@ build product code, and you do not do a child session's work for it.
    `<status> <type> <name> · <needed>`. Do not ask which first and do not show cards. More than 5
    issues: start the top 5, list the rest, and ask once "Start the next N?". Then show a table with
    the session links. Cards are only for work the designer did not name.
-3. **Design sessions** mock with the design-harness skill and pass `lock.mjs --check-only` →
+3. **Design sessions** mock with the design-harness skill (anti-ui-slop by default; impeccable on
+   request or with `UI shape: impeccable` in the styling profile) and pass `lock.mjs --check-only` and Design Slop Cop →
    show → ask → lock → record on the tracker → create build-ready issues.
    The lock is the designer's OK: do not ask again before posting. The design session itself starts
    the build session in the same turn as the lock (step 4). The hub never waits to do it.

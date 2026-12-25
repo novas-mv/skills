@@ -72,7 +72,7 @@ button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:9
 <div class="pg">
  <div class="col in"><h3>Skills</h3><div class="s">In the plugin · how to design</div>
   <div class="f"><code>design-harness</code><div>The order: layer 0 profile, layer 1 UX, layer 2 UI, layer 3 styling, then the gates.</div></div>
-  <div class="f"><code>os-ds-principles</code><div>The standard for layer 2. impeccable proposes, these rules measure: interaction cost, Fitts, Hick, Gestalt, type, colour, forms, buttons.</div></div>
+  <div class="f"><code>os-ds-principles</code><div>The standard for layer 2. The UI-shape skill proposes, these rules measure: interaction cost, Fitts, Hick, Gestalt, type, colour, forms, buttons.</div></div>
  </div>
  <div class="col in"><h3>The check</h3><div class="s">In the plugin · <code>check/</code></div>
   <div class="f"><code>lock.mjs</code><div>Checks a mockup. Locks it: screenshots and the registry entry. <code>--check-only</code> writes nothing.</div></div>
@@ -83,7 +83,8 @@ button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:9
  </div>
  <div class="col"><h3>Other plugins</h3><div class="s">Used by the layers and the check</div>
   <div class="f"><code>intent:journey · fortify · articulate · include</code><div>Layer 1, UX.</div></div>
-  <div class="f"><code>impeccable</code><div>Layer 2, layout.</div></div>
+  <div class="f"><code>anti-ui-slop</code> or <code>impeccable</code><div>Layer 2, layout. anti-ui-slop is the default.</div></div>
+  <div class="f"><code>design-slop-cop</code><div>Checks each mockup and built page for AI-look tells.</div></div>
   <div class="f"><code>gstack browse</code><div>The browser that the check drives.</div></div>
   <div class="f"><code>hallmark</code> <span style="font-size:11px;color:var(--rust)">os-ds gem</span><div>The source gate. 15 rules on the code. Base policy in os-ds, overlay per product.</div></div>
   <div class="f"><code>design-pm</code><div>The hub that starts the sessions and the briefs.</div></div>
@@ -143,8 +144,8 @@ Read fully. <span class="m">Never mix two profiles. None found → stop and ask.
  chips:['intent:journey','intent:fortify','intent:articulate','intent:include'],
  grid:[['journey','The task and its states: pick a date, see times, book.'],['fortify','Empty, loading, error, edge: no dates free, 60 days out, slow network.'],['articulate','Words: sentence case, verb first. "More dates", "Book 14 May".'],['include','Keyboard, focus and small screens.']]},
 {k:'Layer 2 · UI',t:'Shape the layout',
- p:'impeccable proposes the layout: regions, order and the one primary action. Then os-ds-principles measures it. impeccable proposes, the principles measure. Where they disagree, the principles win.',
- chips:['impeccable:impeccable','os-ds-principles'],
+ p:'anti-ui-slop (the default) or impeccable (on request, or set in the styling profile) proposes the layout: regions, order and the one primary action. Then os-ds-principles measures it. The skill proposes, the principles measure. Where they disagree, the principles win. Before you see it, Design Slop Cop checks the mockup for AI-look tells.',
+ chips:['anti-ui-slop','impeccable:impeccable','os-ds-principles','design-slop-cop'],
  grid:[['Interaction cost','An inline control beats a modal.'],['Fitts\'s Law','Primary and mobile targets 48px.'],['Hick\'s Law','A clear default. Show more only when asked.'],['Gestalt','Spacing before boxes. No box in a box.'],['Type and colour','45–90 characters a line. Neutral UI, one accent, 4.5:1 contrast.'],['Forms and buttons','One primary action. No disabled buttons, show the reason.']]},
 {k:'Layer 3 · Styling',t:'Style it with the real design system',
  p:'The mockup is built on the real product page, with the app\'s compiled CSS. Only classes that exist. Only named tokens.',

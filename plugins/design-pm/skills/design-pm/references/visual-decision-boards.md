@@ -27,7 +27,7 @@ Worked example: `../examples/decision-board.md`.
 
 ## Mockups
 - Make every mockup with the design-harness skill (layers 0-3) and run its
-  `lock.mjs --check-only` before it goes on the canvas. The notes below are how to build on the
+  `lock.mjs --check-only` and Design Slop Cop before it goes on the canvas. The notes below are how to build on the
   real shell inside layer 3.
 - Low fidelity is fine but build on the REAL product shell so tokens/fonts/components are exact:
   capture the live page HTML (scripts stripped, main content replaced by a placeholder), inject a

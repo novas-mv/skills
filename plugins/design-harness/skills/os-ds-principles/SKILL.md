@@ -32,7 +32,7 @@ The judgment layer behind the os-ds design system. Source: *Practical UI*, 2nd e
 
 ## How to use
 
-In the design harness this runs in layer 2, right after `impeccable` proposes the layout: impeccable proposes, these rules measure. They win where the two disagree. Measurable rules on shipped code are enforced by hallmark.
+In the design harness this runs in layer 2, right after the UI-shape skill (anti-ui-slop by default, or impeccable) proposes the layout: it proposes, these rules measure. They win where the two disagree. Measurable rules on shipped code are enforced by hallmark.
 
 
 When reviewing a proposal, name the law that the layout breaks, quote the element, and propose the fix. Keep to one or two findings per review, the most important ones.

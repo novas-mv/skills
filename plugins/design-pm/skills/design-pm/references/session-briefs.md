@@ -30,8 +30,10 @@ findings". Name every session; title it by the status convention.
 - Earlier related decisions to respect (don't silently re-litigate; revisit WITH the designer, showing why): <list>.
 - Do: (1) check main first; (2) capture current state live at the right sizes; (3) put it on the
   canvas page <page> — one artboard per screen, numbered markers, a sticky note per screen;
-  (4) agree the problems; (5) mock proposals with the design-harness skill (layers 0-3) and run
-  its `lock.mjs --check-only` on each mockup before showing it; walk decisions one visual at a
+  (4) agree the problems; (5) mock proposals with the design-harness skill (layers 0-3; layer 2
+  uses anti-ui-slop unless the designer asked for impeccable or the styling profile says
+  `UI shape: impeccable`) and run its `lock.mjs --check-only`
+  and Design Slop Cop on each mockup before showing it; walk decisions one visual at a
   time; (6) when locked,
   record on the tracker (with images) and create build-ready issues. The lock is the OK: don't ask
   again. Then start the build session yourself in the same turn as the lock (start_session, user_asked, own worktree), then report to the hub.
@@ -46,8 +48,10 @@ findings". Name every session; title it by the status convention.
   on your entries in `.design/registry.json` and run the design-harness `check/run.mjs`. Show the
   designer the first report before the big build.
 - Step 2: build in the stated order; TDD per repo conventions; rerun the harness after each issue.
+  Before reporting ready, run `node ~/.local/share/design-slop-cop/check.js <route url>` on each built
+  route and fix what it finds.
   Also run the source gate, hallmark (`bundle exec hallmark` or `bin/hallmark`), where the product has it.
-  Both must pass before reporting ready.
+  The harness, Design Slop Cop and hallmark must all pass before reporting ready.
 - Tests: SCOPED, never the full suite (CI runs it once on the MR). After each change run
   `python3 <skill>/scripts/test_scope.py --config <profile test-scope config> --repo .` and run
   exactly the commands it prints; re-run only failing files. High-risk files (pricing, migrations…)

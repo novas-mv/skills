@@ -53,6 +53,13 @@ Restart Claude Code after you update.
   terminal the hub can plan, but you start each session yourself.
 - `design-pm` and `design-harness`. `session-board` is optional: it shows a status icon on
   each session title.
+- [anti-ui-slop](https://uizze.com), the default layout skill for mockups. Install it once:
+  `npx skills add https://uizze.com --skill anti-ui-slop -g -a claude-code`. To use impeccable
+  instead, ask for it, or put `UI shape: impeccable` in the product's styling profile.
+- [Design Slop Cop](https://github.com/AdrianKrebs/design-slop-cop), which checks mockups and
+  built pages for signs that they look AI-made. Install it once (it downloads a browser of about
+  165 MB):
+  `git clone https://github.com/AdrianKrebs/design-slop-cop ~/.local/share/design-slop-cop && cd ~/.local/share/design-slop-cop && npm ci --ignore-scripts && ./node_modules/.bin/playwright install chromium`
 - A profile in the product repo at `.claude/design-pm-profile.md`. If there is none, the hub
   copies the [template](plugins/design-pm/skills/design-pm/profiles/TEMPLATE.md) there and
   fills it in with you.
