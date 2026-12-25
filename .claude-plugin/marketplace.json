@@ -15,7 +15,7 @@
     {
       "name": "design-harness",
       "source": "./plugins/design-harness",
-      "description": "Three-layer design harness (intent UX → impeccable UI shape → product styling) + os-ds principles, used by design-pm sessions for mockups"
+      "description": "Three-layer design harness (intent UX → anti-ui-slop or impeccable UI shape → product styling) + os-ds principles, used by design-pm sessions for mockups"
     },
     {
       "name": "session-board",

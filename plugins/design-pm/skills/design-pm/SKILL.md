@@ -77,12 +77,15 @@ system agent if it has one).
    phone 375 for guest surfaces, tablet 768/1024 for tablet surfaces, desktop 1440).
 2. Mark the problems ON the screenshot with numbered callouts; one sticky note per screen.
 3. Mock the proposal with the **design-harness skill**, all its layers in order: styling profile
-   (layer 0), UX with the intent skills (layer 1), layout with impeccable checked by
-   os-ds-principles (layer 2), then the product's real classes and tokens (layer 3). Low fidelity
-   is fine; made-up classes or raw colours are not.
+   (layer 0), UX with the intent skills (layer 1), layout with **anti-ui-slop** (the default) or
+   **impeccable** (when the designer asks for it, or the styling profile says
+   `UI shape: impeccable`) checked by os-ds-principles (layer 2), then the product's real classes
+   and tokens (layer 3). Low fidelity is fine; made-up classes or raw colours are not.
 4. **Check before you show.** Serve each mockup and run the design-harness
-   `lock.mjs --page <name> --mockup <url> --check-only` (find `check/` as in §5). Fix every hard
-   problem. The designer never sees a mockup that fails; a mockup that passes now will also lock.
+   `lock.mjs --page <name> --mockup <url> --check-only` (find `check/` as in §5), then
+   `node ~/.local/share/design-slop-cop/check.js <url>`. Fix every hard problem and every slop tell
+   (Slop Cop is wrong 5–10% of the time: keep a flag only with a one-line reason on the canvas).
+   The designer never sees a mockup that fails; a mockup that passes now will also lock.
 5. Put it side by side with the annotated current state on a zoomable Design canvas, not in chat.
    How: `references/visual-decision-boards.md`. Example: `examples/decision-board.md`.
 6. Only THEN ask. One decision per question; recommendation first; options with honest trade-offs.

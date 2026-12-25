@@ -46,6 +46,13 @@ the profile, not here.
 12. Mention mid-turn messages: address them in the same turn; small corrections adjust, new asks
     become sessions.
 
+## No AI look (Dec 2026, from daily.dev slop-bench)
+- **Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.**
+- **Never invent testimonials, logos, user counts or stats.**
+- Mockups use anti-ui-slop for UI shape by default; impeccable only when the designer asks or the
+  styling profile says `UI shape: impeccable`. Every mockup passes Design Slop Cop before it is
+  shown, and every built page passes it before the build reports ready.
+
 ## Recording
 13. **Write it down before it's lost.** Durable preferences go here (generic) or in the profile
     (product-specific) AND in project memory, the same turn they are given.
