@@ -1,5 +1,7 @@
 # design-pm
 
+![design-pm version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fdesign-pm%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555)
+
 A Claude Code skill that runs a design backlog with a human designer. The designer makes every
 decision. The skill makes each decision easy to see, writes it down, and keeps the work moving in
 separate sessions.

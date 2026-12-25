@@ -1,5 +1,7 @@
 # ribbon-slim
 
+![ribbon-slim version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fribbon-slim%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555)
+
 A mod for Claude Code. It draws a slim band above the message box with:
 
 - **7D**: how much of your 7-day usage is left

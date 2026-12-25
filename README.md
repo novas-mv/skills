@@ -5,18 +5,18 @@ skills. They come from real working sessions.
 
 Open a name to read what it does, how to use it and what it needs.
 
-| Plugin | What it gives you |
-|---|---|
-| [`design-pm`](plugins/design-pm) | The **design-pm-hub** agent and the **design-pm** skill. It runs a design backlog with a human designer who makes every decision. It shows each decision as a screenshot with numbered problems beside a mockup of the fix. It starts one design session per issue, a build session per locked decision, and a separate check session before any MR. |
-| [`design-harness`](plugins/design-harness) | Makes mockups in three layers: UX structure, UI shape, then the product's own styling. Checks a build against the locked mockup. design-pm needs it. |
-| [`session-board`](plugins/session-board) | Desktop app mod. Puts a status icon on each session title and adds a `/board` sorted by priority. |
-| [`decision-queue`](plugins/decision-queue) | Desktop app mod. `/decisions` lists every decision that waits on you: the ask, what changed, pictures and links. Buttons send your answer to the right session. |
-| [`jev`](plugins/jev) | Say "use Jev to sort these". Claude sends each text with typed questions to Jev on OpenRouter. Fast and almost free. |
-| [`model-router`](plugins/model-router) | Jev sizes each message and sends small jobs to a smaller model. OFF until you turn it on. |
-| [`mods-pane`](plugins/mods-pane) | Desktop app mod. One side pane (`/mods`) for the router switch, its counts and the decision count. |
-| [`micro-motion`](plugins/micro-motion) | Easing, duration and spring tokens plus 10 recipes for UI micro-interactions in CSS, Motion and GSAP. |
-| [`animated-site-modules`](plugins/animated-site-modules) | 30 animated website effects (scroll, hover, click, ambient) with when-to-use rules and re-theme recipes. |
-| [`ribbon-slim`](plugins/ribbon-slim) | Desktop app mod. One row of usage bars and a cache chip that fit a narrow chat column. |
+| Plugin | Version | What it gives you |
+|---|---|---|
+| [`design-pm`](plugins/design-pm) | ![design-pm version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fdesign-pm%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | The **design-pm-hub** agent and the **design-pm** skill. It runs a design backlog with a human designer who makes every decision. It shows each decision as a screenshot with numbered problems beside a mockup of the fix. It starts one design session per issue, a build session per locked decision, and a separate check session before any MR. |
+| [`design-harness`](plugins/design-harness) | ![design-harness version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fdesign-harness%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Makes mockups in three layers: UX structure, UI shape, then the product's own styling. Checks a build against the locked mockup. design-pm needs it. |
+| [`session-board`](plugins/session-board) | ![session-board version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fsession-board%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Desktop app mod. Puts a status icon on each session title and adds a `/board` sorted by priority. |
+| [`decision-queue`](plugins/decision-queue) | ![decision-queue version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fdecision-queue%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Desktop app mod. `/decisions` lists every decision that waits on you: the ask, what changed, pictures and links. Buttons send your answer to the right session. |
+| [`jev`](plugins/jev) | ![jev version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fjev%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Say "use Jev to sort these". Claude sends each text with typed questions to Jev on OpenRouter. Fast and almost free. |
+| [`model-router`](plugins/model-router) | ![model-router version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fmodel-router%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Jev sizes each message and sends small jobs to a smaller model. OFF until you turn it on. |
+| [`mods-pane`](plugins/mods-pane) | ![mods-pane version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fmods-pane%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Desktop app mod. One side pane (`/mods`) for the router switch, its counts and the decision count. |
+| [`micro-motion`](plugins/micro-motion) | ![micro-motion version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fmicro-motion%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Easing, duration and spring tokens plus 10 recipes for UI micro-interactions in CSS, Motion and GSAP. |
+| [`animated-site-modules`](plugins/animated-site-modules) | ![animated-site-modules version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fanimated-site-modules%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | 30 animated website effects (scroll, hover, click, ambient) with when-to-use rules and re-theme recipes. |
+| [`ribbon-slim`](plugins/ribbon-slim) | ![ribbon-slim version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fribbon-slim%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Desktop app mod. One row of usage bars and a cache chip that fit a narrow chat column. |
 
 ## Install
 
@@ -46,6 +46,9 @@ claude plugin marketplace update novas && claude plugin update design-pm@novas
 ```
 
 Restart Claude Code after you update.
+
+To see which version you have, run `claude plugin list`. The [change list](CHANGELOG.md) says what is
+new.
 
 ## How to use design-pm
 
@@ -103,6 +106,17 @@ security add-generic-password -a "$USER" -s openrouter-api-key -w
 The router is OFF until you say "turn the model router on" or use `/router on`. While it is ON,
 every message you type goes through OpenRouter to TypeSafe, the company that makes Jev. Keep it
 OFF for private work.
+
+## Versions
+
+Each plugin has its own version, in `plugins/<name>/.claude-plugin/plugin.json`. The badges read it
+from there. When you change a plugin:
+
+1. Raise its version.
+2. Add a line to [CHANGELOG.md](CHANGELOG.md).
+
+The repo has a version too, in `.claude-plugin/marketplace.json`. Each repo version is a
+[release](https://github.com/novas-mv/skills/releases).
 
 ## Rules for this repo
 
