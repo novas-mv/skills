@@ -3,6 +3,8 @@
 Claude Code plugins from novas-mv: a design workflow, a few desktop-app mods and two motion
 skills. They come from real working sessions.
 
+Open a name to read what it does, how to use it and what it needs.
+
 | Plugin | What it gives you |
 |---|---|
 | [`design-pm`](plugins/design-pm) | The **design-pm-hub** agent and the **design-pm** skill. It runs a design backlog with a human designer who makes every decision. It shows each decision as a screenshot with numbered problems beside a mockup of the fix. It starts one design session per issue, a build session per locked decision, and a separate check session before any MR. |

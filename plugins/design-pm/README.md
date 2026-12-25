@@ -1,0 +1,84 @@
+# design-pm
+
+A Claude Code skill that runs a design backlog with a human designer. The designer makes every
+decision. The skill makes each decision easy to see, writes it down, and keeps the work moving in
+separate sessions.
+
+One session is the **hub**. It starts the other sessions and tracks them. It never writes product
+code.
+
+## The ten steps
+
+| | Step | What happens |
+|---|---|---|
+| 1 | Get the facts | Reads the product's profile, the designer's rules and the last saved state. Checks what each session is really doing. |
+| 2 | Sort the queue | Looks at the main branch first. If an issue already shipped, it shows proof and asks to close it. |
+| 3 | Show the decision | Puts today's screen, with the problems numbered, beside a mockup of the fix. |
+| 4 | Record the lock | "Lock" means the designer approves the design. The skill posts the decision with its pictures and writes issues that a build can start from. |
+| 5 | Split the work | Gives each issue its own session, with a full brief. |
+| 6 | Build | Works in its own branch. Runs only the tests that the change touches. |
+| 7 | Verify | A different session compares the build with the locked mockup and clicks through every flow. |
+| 8 | Ship | Asks the designer about each merge request. Another session reviews it, and merges it only if it is clean. |
+| 9 | Show status | Every session title says its state and what it needs. |
+| 10 | Save the state | Writes a dated file after each real change, so a long session can pick up again. |
+
+The full playbook is in [SKILL.md](skills/design-pm/SKILL.md).
+
+## What it asks, and what it does alone
+
+| Action | Needs the designer's OK? |
+|---|---|
+| Show a board, or start a design session for an issue the designer handed over | No |
+| Post the decision, create issues and start the build for a locked design | No. The lock is the OK |
+| Do any of that for a design that is not locked | Yes, each one |
+| Push, open a merge request, or merge | Yes, each one, after the check passes |
+| Answer another session's design question | Never on the designer's behalf |
+
+## Use it
+
+Open a session in the product repo and say one of these:
+
+- "design-pm: take #412, #415 and #420"
+- "status check"
+- "what's next on the design queue"
+- "resume the hub"
+
+In a terminal, run `claude --agent design-pm:design-pm-hub`. Only the Claude desktop app can start
+sessions. In a terminal the hub can plan, but you start each session yourself.
+
+## What it needs
+
+- [design-harness](../design-harness), which makes and checks the mockups.
+- A profile in the product repo at `.claude/design-pm-profile.md`. If there is none, the hub fills
+  in the [template](skills/design-pm/profiles/TEMPLATE.md) with you.
+- [session-board](../session-board) is optional. It keeps the session titles up to date.
+
+## What is in the folder
+
+| Path | What it is |
+|---|---|
+| [`agents/design-pm-hub.md`](agents/design-pm-hub.md) | The hub, and what it must never do |
+| [`skills/design-pm/SKILL.md`](skills/design-pm/SKILL.md) | The playbook |
+| [`references/designer-rules.md`](skills/design-pm/references/designer-rules.md) | The designer's working rules |
+| [`references/session-briefs.md`](skills/design-pm/references/session-briefs.md) | What each new session is told |
+| [`references/visual-decision-boards.md`](skills/design-pm/references/visual-decision-boards.md) | How to make a board |
+| [`references/conformance-harness.md`](skills/design-pm/references/conformance-harness.md) | How a build is checked against the mockup |
+| [`references/test-scope.md`](skills/design-pm/references/test-scope.md) | Which tests to run for a change |
+| [`references/verification.md`](skills/design-pm/references/verification.md) | How the second session checks a build |
+| [`references/delivery-loop.md`](skills/design-pm/references/delivery-loop.md) | From lock to merge, and the cleanup |
+| [`references/tooling-recipes.md`](skills/design-pm/references/tooling-recipes.md) | Browser, tracker and session commands |
+| [`references/troubleshooting.md`](skills/design-pm/references/troubleshooting.md) | What to do when a step fails |
+| [`examples/`](skills/design-pm/examples) | A brief, a board, a status check and a build report |
+| [`profiles/`](skills/design-pm/profiles) | Templates to set up a new product |
+| [`scripts/test_scope.py`](skills/design-pm/scripts/test_scope.py) | Picks the tests from the changed files |
+| [`evals/`](evals) | Six test cases for the skill, with results |
+
+The [Design PM case study](https://mufhim.com/work/design-pm) shows it at work.
+
+## Install
+
+```bash
+claude plugin install design-pm@novas
+```
+
+Restart Claude Code after you install.
