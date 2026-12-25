@@ -11,7 +11,8 @@ A mod for the Claude desktop app. It puts the switches and counts of other mods 
 | Session board | A reminder to open it with `/board` |
 
 Blast radius and Cache tax are mods by other people. They are not in this repo. Their switches
-change your Claude Code settings, and apply after you restart your sessions.
+change your Claude Code settings, and apply after you restart your sessions. If you did not install
+them, their cards still say on.
 
 ## Use it
 

@@ -23,7 +23,8 @@ Type `/board` to open the board. It groups your sessions by status. On each sess
 - press **Now**, **Next** or **Later** to set its priority
 - press **Open** to go to it
 
-`/board all` shows sessions from every sidebar group. `/board <group>` shows one sidebar group.
+`/board` starts with the sidebar group of the session you are in. `/board all` shows sessions from
+every group. `/board <group>` shows one group.
 
 In a terminal there are no session titles to change, so the mod does nothing to them.
 

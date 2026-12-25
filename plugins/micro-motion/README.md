@@ -16,8 +16,8 @@ that slides in. It gives Claude one set of timings, so every part of an app move
 9. Accordion
 10. Copy and success feedback
 
-Each recipe has CSS, Motion and GSAP versions. Each says what happens if you click again in the
-middle, and what people see if they turned motion off.
+Each recipe has CSS, Motion and GSAP versions, and a line for the Calm style. The rules below apply
+to all of them.
 
 ## The main rules
 
@@ -25,6 +25,7 @@ middle, and what people see if they turned motion off.
 - Things leave faster than they arrive.
 - A second click turns the motion around from where it is. It does not jump.
 - Nothing moves when the page first loads.
+- If a person turned motion off on their device, nothing slides or grows. Short fades stay.
 
 There are two styles: **Default**, and **Calm** for quiet or luxury products. If your project has
 its own motion profile, that wins.

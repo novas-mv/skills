@@ -4,8 +4,8 @@ A Claude Code skill that runs a design backlog with a human designer. The design
 decision. The skill makes each decision easy to see, writes it down, and keeps the work moving in
 separate sessions.
 
-One session is the **hub**. It starts the other sessions and tracks them. It never writes product
-code.
+One session is the **hub**. It starts a design session for each issue and tracks all the sessions.
+When a design is locked, its design session starts the build. The hub never writes product code.
 
 ## The ten steps
 
