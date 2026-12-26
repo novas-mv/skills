@@ -1,5 +1,7 @@
 # model-router
 
+![model-router version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fmodel-router%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555)
+
 A Claude Code plugin that sends small jobs to a smaller, cheaper model. It is **off** until you
 turn it on.
 

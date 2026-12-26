@@ -1,5 +1,7 @@
 # animated-site-modules
 
+![animated-site-modules version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fanimated-site-modules%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555)
+
 A Claude Code skill with 30 animated effects for websites. It helps Claude pick the right effect
 for a page, and build it in your project's own style.
 

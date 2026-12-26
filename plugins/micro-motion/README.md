@@ -1,5 +1,7 @@
 # micro-motion
 
+![micro-motion version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fmicro-motion%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555)
+
 A Claude Code skill for small motion in a product: a button press, a menu that opens, a message
 that slides in. It gives Claude one set of timings, so every part of an app moves the same way.
 

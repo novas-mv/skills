@@ -1,5 +1,7 @@
 # decision-queue
 
+![decision-queue version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fdecision-queue%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555)
+
 A Claude Code desktop mod that answers one question: **what exactly do I need to decide, and where do I look?**
 
 It reads one file, `decisions.json`, that the PM hub and every session keep current, and shows:

@@ -1,5 +1,7 @@
 # mods-pane
 
+![mods-pane version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fmods-pane%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555)
+
 A mod for the Claude desktop app. It puts the switches and counts of other mods in one side pane.
 
 | Card | What it shows |

@@ -1,5 +1,7 @@
 # design-harness
 
+![design-harness version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fdesign-harness%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555)
+
 Two Claude Code skills and a page check. Together they make a mockup with a product's own design
 system, and later check that the build matches it.
 
