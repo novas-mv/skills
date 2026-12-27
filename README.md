@@ -8,6 +8,7 @@ Open a name to read what it does, how to use it and what it needs.
 | Plugin | Version | What it gives you |
 |---|---|---|
 | [`design-pm`](plugins/design-pm) | ![design-pm version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fdesign-pm%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | The **design-pm-hub** agent and the **design-pm** skill. It runs a design backlog with a human designer who makes every decision. It shows each decision as a screenshot with numbered problems beside a mockup of the fix. It starts one design session per issue, a build session per locked decision, and a separate check session before any MR. |
+| [`design-pm-beta`](plugins/design-pm-beta) | ![design-pm-beta version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fdesign-pm-beta%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | **Beta.** The lean design-pm: the same rules, one short file per role, far fewer tokens per session. Use it in place of design-pm, not with it. |
 | [`design-harness`](plugins/design-harness) | ![design-harness version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fdesign-harness%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Makes mockups in three layers: UX structure, UI shape, then the product's own styling. Checks a build against the locked mockup. design-pm needs it. |
 | [`session-board`](plugins/session-board) | ![session-board version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fsession-board%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Desktop app mod. Puts a status icon on each session title and adds a `/board` sorted by priority. |
 | [`decision-queue`](plugins/decision-queue) | ![decision-queue version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fdecision-queue%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Desktop app mod. `/decisions` lists every decision that waits on you: the ask, what changed, pictures and links. Buttons send your answer to the right session. |
@@ -49,6 +50,19 @@ Restart Claude Code after you update.
 
 To see which version you have, run `claude plugin list`. The [change list](CHANGELOG.md) says what is
 new.
+
+## Stable or beta
+
+`design-pm` is the stable version. `design-pm-beta` is a shorter version that loads far fewer tokens in each
+session. It is new, so it has little real use so far. Turn on only one:
+
+```bash
+claude plugin disable design-pm@novas
+```
+
+```bash
+claude plugin install design-pm-beta@novas
+```
 
 ## How to use design-pm
 

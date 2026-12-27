@@ -62,18 +62,15 @@ sessions. In a terminal the hub can plan, but you start each session yourself.
 | [`agents/design-pm-hub.md`](agents/design-pm-hub.md) | The hub, and what it must never do |
 | [`skills/design-pm/SKILL.md`](skills/design-pm/SKILL.md) | The playbook |
 | [`references/designer-rules.md`](skills/design-pm/references/designer-rules.md) | The designer's working rules |
-| [`references/session-briefs.md`](skills/design-pm/references/session-briefs.md) | What each new session is told |
-| [`references/visual-decision-boards.md`](skills/design-pm/references/visual-decision-boards.md) | How to make a board |
-| [`references/conformance-harness.md`](skills/design-pm/references/conformance-harness.md) | How a build is checked against the mockup |
+| [`references/session-briefs.md`](skills/design-pm/references/session-briefs.md) | What each new session is told, also the builder and the checker |
+| [`references/visual-decision-boards.md`](skills/design-pm/references/visual-decision-boards.md) | How to make a board, with an example |
 | [`references/test-scope.md`](skills/design-pm/references/test-scope.md) | Which tests to run for a change |
-| [`references/verification.md`](skills/design-pm/references/verification.md) | How the second session checks a build |
 | [`references/delivery-loop.md`](skills/design-pm/references/delivery-loop.md) | From lock to merge, and the cleanup |
-| [`references/tooling-recipes.md`](skills/design-pm/references/tooling-recipes.md) | Browser, tracker and session commands |
-| [`references/troubleshooting.md`](skills/design-pm/references/troubleshooting.md) | What to do when a step fails |
-| [`examples/`](skills/design-pm/examples) | A brief, a board, a status check and a build report |
+| [`references/tooling-recipes.md`](skills/design-pm/references/tooling-recipes.md) | Browser, tracker and session commands, and what to do when one fails |
+| [`examples/`](skills/design-pm/examples) | A status check |
 | [`profiles/`](skills/design-pm/profiles) | Templates to set up a new product |
 | [`scripts/test_scope.py`](skills/design-pm/scripts/test_scope.py) | Picks the tests from the changed files |
-| [`evals/`](evals) | Six test cases for the skill, with results |
+| [`evals/`](evals) | Seven test cases for the skill, with results |
 
 The [Design PM case study](https://mufhim.com/work/design-pm) shows it at work.
 

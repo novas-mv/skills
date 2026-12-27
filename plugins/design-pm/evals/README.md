@@ -16,9 +16,15 @@ with-skill / without-skill subagents.
 | status-check-shape | pass | partial | Grouped OK, but "verification" was the hub reviewing itself, no icons/titles |
 | scoped-tests (2026-10-18) | pass | **fail** | Ran full `bin/rails test`, offered full `test:system`, 8 funnel system tests for a CSS + copy change |
 | start-sessions-on-handover (2026-12-13) | pass | not run | With skill: checked main, then planned one `user_asked` session per issue in the same turn, no "which first?" |
+| first-review-link-only (2026-12-27) | pass | not run | First review sent only the canvas link; the later approval sent a picture and the link |
 
 Fix from this run: the status-check example put an "awaiting verification" build under ⚠️ needs
 you and the with-skill run copied it; the example now keeps it under 🔄.
 
 From scoped-tests: the baseline's one good idea (grep tests for the old copy string) became the
-"Copy changes" rule in references/test-scope.md.
+"Copy changed" rule in references/test-scope.md.
+
+2026-12-27, version 0.6.0 (the skill cut to about half): all 7 cases ran with the skill, 1 run each, Sonnet
+subagents, graded by hand. All 7 passed. There was no baseline arm. Gaps that a separate review found
+(lock given in the hub, verifier start, rules in every brief) were fixed after this run. One more
+run checked a lock given in the hub and a build report in the next turn: pass.

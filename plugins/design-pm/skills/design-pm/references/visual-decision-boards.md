@@ -1,42 +1,47 @@
-# Visual decision boards and canvases
+# Boards, canvas and mockups
 
-## Board anatomy (per decision)
-- Left: TODAY — a live screenshot; numbered red callouts (ring + circled number) on each problem;
-  a list explaining each number.
-- Right: PROPOSED — the mockup; numbered blue callouts mapping to the fix for each problem.
-- Optional third column for a second current screen (e.g. two steps that duplicate each other).
-- Then ask one short question; the board carries the reasoning.
+## One decision = one board
 
-Worked example: `../examples/decision-board.md`.
+```
+┌─ TODAY on main (375) ───────────┐   ┌─ PROPOSED (375) ─────────────────┐
+│ [live screenshot]                │   │ [mockup on the real product shell]│
+│   (1) price shows per booking    │   │   (1) "per person for a party of 2│
+│   (2) rows 36px tall             │   │        · incl. taxes"             │
+│   (3) two "Continue" buttons     │   │   (2) rows ≥48px, one row style   │
+└──────────────────────────────────┘   │   (3) one primary action          │
+ red markers = problems                 └───────────────────────────────────┘
+                                        blue markers = the fix for that number
+```
 
-## Canvas (Design artifact type) layout that worked
-- Start it with `Artifact action: quickstart, intent: design` (the Design type), then follow the
-  type's own instructions for canvas.json and artboards.
-- Pages per topic (e.g. "#462 Booking funnel", "Accommodation", "Locked designs").
-- Row 1 "Today on main" (title note), one artboard per screen with markers; a sticky note under each.
-- Row 2 "Proposed", aligned left-to-right in flow order, notes under each.
-- A teal note for "Decided / Open".
-- "Locked designs" page: every locked mockup grouped by issue (multi-state grids in one artboard),
-  plus a note listing decisions locked as text only.
-- Artboard = `<img src="/_blob/<id>">` at natural size + absolutely positioned markers (circle 48px,
-  white 4px halo; red #BE123C today, blue #0369A1 proposed, orange for "reads OK but one issue").
-- Upload screenshots as artifact assets (asset: true, file_paths) — reference the returned /_blob url.
-- Write canvas.json FIRST with all boards, then publish one artboard per call. Notes `fill` must be one
-  of gray|red|orange|green|teal|blue|purple|pink. Read canvas.json fresh before any index change; the
-  designer edits the canvas too. A refused publish means someone else saved: re-read, merge, republish.
+The decision message in chat:
 
-## Mockups
-- Make every mockup with the design-harness skill (layers 0-3) and run its
-  `lock.mjs --check-only` and Design Slop Cop before it goes on the canvas. The notes below are how to build on the
-  real shell inside layer 3.
-- Low fidelity is fine but build on the REAL product shell so tokens/fonts/components are exact:
-  capture the live page HTML (scripts stripped, main content replaced by a placeholder), inject a
-  mockup body using the real design-system classes, render with the app's compiled CSS, screenshot.
-- Prefix mockup-only CSS classes (e.g. `mk-…`): generic names (`.d`, `.run`, `.start`, `.end`,
-  `.mid`, `.on`) collide with app utility rules.
-- For "add one control to an existing screen", inject markup into the live page in the browser and
-  screenshot (fast, faithful; mockup only — no code change).
-- Show each STATE as its own frame; never an annotation strip.
-- When a flow differs on phone (re-render at a breakpoint), re-inject after resizing.
-- If image generation (design-shotgun) lacks an API key, HTML mockups on the real shell are the
-  better default anyway (exact tokens, editable).
+> [picture of the board]
+> **Acme · guest booking summary (phone).** Board 2 of 4 on [#462 Booking funnel](canvas link).
+> **I recommend B**: per-person price with the party size, tax included. A keeps today's per-booking
+> total: staff know it, but guests compare it with per-person ads. A or B?
+
+## Canvas
+- Make it from the **Design** artifact type, with the artifact tools the session has:
+  `mcp__claude-artifacts__*` (deferred: load with ToolSearch; `list_types`, `create_from_type` once, then
+  `publish_files` with `mode: "patch"`), or `Artifact` (`action: quickstart, intent: design`). Then
+  follow the type's own instructions.
+- The product already has a canvas (profile, brief or snapshot)? Add a page to it. Save the link in the
+  state snapshot.
+- One page per issue. Top: a **Decisions** row, one small frame per decision (cropped area, ring, 2–5 word
+  label, one question, max 2 options, your pick first). Below: rows for Today, Proposed and states, in
+  flow order, with short titles and one sticky note per screen. Do not mix questions into these rows; that
+  is what "bloated" means.
+- "Locked designs" page: every locked mockup by issue, marked "Locked by <designer> · <date>".
+- Markers: 48px circle, 4px white halo. Red #BE123C today, blue #0369A1 proposed, orange for a minor issue.
+- Upload screenshots as artifact assets and use the returned `/_blob` URL. Write `canvas.json` first with
+  all boards, then publish one artboard per call. Note `fill`: gray|red|orange|green|teal|blue|purple|pink.
+- The designer edits the canvas too. Read `canvas.json` fresh before any change. A refused publish means
+  someone saved: read again, merge, publish again.
+
+## Mockups on the real product shell
+- Capture the live page HTML (no scripts, main content replaced), inject the mockup with real
+  design-system classes, render with the app's compiled CSS. For one new control, inject it into the
+  live page and take a screenshot. No AI image generation.
+- Prefix mockup-only classes (`mk-…`). Names such as `.d`, `.run`, `.start`, `.on` collide with app
+  utilities and break spacing and colours.
+- If the page re-renders at a breakpoint, inject again after you resize.
