@@ -3,6 +3,8 @@
 What the hub answers when the designer says "status check". Grouped by what the designer has to do,
 one ask per row (only rows where the designer must act go under ⚠️; a build awaiting
 verification is the hub's job, so it sits under 🔄 even though its own title shows ⚠️), links to every session (`[title](#local_<id>)`) and canvas. No narration.
+Under the table, show the picture for each row that asks for a design decision or approval. A row that
+asks for a first review gets only the canvas link.
 
 **⚠️ Needs you (2)**
 | Session | Ask | Where |
