@@ -1,0 +1,7 @@
+{
+  "name": "release",
+  "version": "0.1.0",
+  "description": "Ship the current work with one command: scoped tests, review, commit, push, then a GitHub PR or GitLab MR. Never merges or deploys",
+  "author": { "name": "novas-mv" },
+  "keywords": ["release", "pull-request", "merge-request", "git", "code-review"]
+}

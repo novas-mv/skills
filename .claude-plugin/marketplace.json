@@ -4,8 +4,8 @@
     "name": "novas-mv"
   },
   "metadata": {
-    "version": "0.2.0",
-    "description": "Claude Code plugins from novas-mv: design workflow, session mods and motion skills"
+    "version": "0.4.0",
+    "description": "Claude Code plugins from novas-mv: design workflow, session mods, motion skills, release and security audit"
   },
   "plugins": [
     {
@@ -62,6 +62,16 @@
       "name": "ribbon-slim",
       "source": "./plugins/ribbon-slim",
       "description": "Trimmed fork of ribbon: one-row 7D/5H usage bars and warm/cold cache chip that fit a narrow chat column"
+    },
+    {
+      "name": "release",
+      "source": "./plugins/release",
+      "description": "Ship the current work with one command: scoped tests, review, commit, push, then a GitHub PR or GitLab MR. Never merges or deploys"
+    },
+    {
+      "name": "security-audit",
+      "source": "./plugins/security-audit",
+      "description": "Cloudflare's security-audit skill, unmodified: source-first security reviews and full codebase audits with independently verified findings"
     }
   ]
 }

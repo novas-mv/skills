@@ -1,7 +1,7 @@
 # novas-mv/skills
 
-Claude Code plugins from novas-mv: a design workflow, a few desktop-app mods and two motion
-skills. They come from real working sessions.
+Claude Code plugins from novas-mv: a design workflow, a few desktop-app mods, two motion
+skills, a release command and a security audit. Most come from real working sessions.
 
 Open a name to read what it does, how to use it and what it needs.
 
@@ -18,6 +18,8 @@ Open a name to read what it does, how to use it and what it needs.
 | [`micro-motion`](plugins/micro-motion) | ![micro-motion version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fmicro-motion%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Easing, duration and spring tokens plus 10 recipes for UI micro-interactions in CSS, Motion and GSAP. |
 | [`animated-site-modules`](plugins/animated-site-modules) | ![animated-site-modules version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fanimated-site-modules%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | 30 animated website effects (scroll, hover, click, ambient) with when-to-use rules and re-theme recipes. |
 | [`ribbon-slim`](plugins/ribbon-slim) | ![ribbon-slim version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fribbon-slim%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Desktop app mod. One row of usage bars and a cache chip that fit a narrow chat column. |
+| [`release`](plugins/release) | ![release version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Frelease%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Type `/release:release` to test, review, commit, push and open a PR or MR. It never merges or deploys. |
+| [`security-audit`](plugins/security-audit) | ![security-audit version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovas-mv%2Fskills%2Fmain%2Fplugins%2Fsecurity-audit%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=555) | Cloudflare's skill for security reviews and full codebase audits. Separate agents check each finding. |
 
 ## Install
 
