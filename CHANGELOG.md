@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1 (30 December 2026)
+
+- **release 0.1.1**: the page now explains each step, and what `/simplify`, `/code-review` and
+  `/security-review` do.
+
 ## 0.5.0 (30 December 2026)
 
 - **security-audit 0.2.0**: updated to upstream commit `ff8913c` (17 December 2026). A full audit is now
