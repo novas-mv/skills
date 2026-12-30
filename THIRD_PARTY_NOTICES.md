@@ -30,3 +30,8 @@ SOFTWARE.
 
 `plugins/ribbon-slim` is a trimmed fork of ribbon by Jay E (RoboNuggets), used under the MIT
 License. Its own [LICENSE](plugins/ribbon-slim/LICENSE) file keeps the original notice.
+
+`plugins/security-audit` contains an unmodified copy of
+[security-audit-skill](https://github.com/cloudflare/security-audit-skill) by Cloudflare, Inc., used
+under the MIT License. Its own [LICENSE](plugins/security-audit/skills/security-audit/LICENSE) file
+keeps the original notice.

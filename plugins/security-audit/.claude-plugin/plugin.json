@@ -1,0 +1,9 @@
+{
+  "name": "security-audit",
+  "version": "0.1.0",
+  "description": "Cloudflare's security-audit skill, unmodified: source-first security reviews and full codebase audits with independently verified findings",
+  "author": { "name": "Cloudflare" },
+  "homepage": "https://github.com/cloudflare/security-audit-skill",
+  "license": "MIT",
+  "keywords": ["security", "audit", "vulnerability", "code-review"]
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 (30 December 2026)
+
+- **release 0.1.0** (new): tests, reviews, commits, pushes and opens a PR or MR. It stops there.
+- **security-audit 0.1.0** (new): Cloudflare's security-audit skill, unmodified, at upstream commit
+  `c1c8a8c`.
+
 ## 0.3.0 (27 December 2026)
 
 - **design-pm 0.6.0** (stable): about half the length, with each rule in one place. A first review sends
