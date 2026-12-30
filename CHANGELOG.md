@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 (30 December 2026)
+
+- **security-audit 0.2.0**: updated to upstream commit `ff8913c` (17 December 2026). A full audit is now
+  a unit review by default. The six phases, with the `quick`, `standard` and `deep` profiles, run only
+  when you ask for them. New: a one-agent review of a single change, a threat model draft and a
+  dependency check.
+
 ## 0.4.0 (30 December 2026)
 
 - **release 0.1.0** (new): tests, reviews, commits, pushes and opens a PR or MR. It stops there.

@@ -4,30 +4,35 @@
 
 Cloudflare's [security-audit skill](https://github.com/cloudflare/security-audit-skill), packaged as
 a plugin. The skill files are an unmodified copy of upstream commit
-[`c1c8a8c`](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8)
-(14 September 2026). Upstream has newer versions.
+[`ff8913c`](https://github.com/cloudflare/security-audit-skill/tree/ff8913ca900023b4b50b7d0db54fb9c321d7d29f)
+(17 December 2026).
 
-## Two modes
+## What it can do
 
-- **Guidance**: answers security questions and does focused reviews. It writes no files.
-- **Full audit**: six phases, from mapping the code to a report. Separate agents check each finding.
-  It starts only when you ask for an audit, a pen test or a report.
+| Ask for | What runs | Size |
+|---|---|---|
+| A security question or a focused review | Guidance. It writes no files. | Your session |
+| A review of one change | Diff review: one read-only pass over a branch, PR or MR | 1 agent, minutes |
+| A full audit | Unit review: one agent for each group of about 12 files, then second checks | 50 to 65 agents for 50,000 to 80,000 lines, before the later passes |
+| A six-phase audit | Reproduces findings in a sandbox and keeps a coverage ledger. Profiles: `quick`, `standard`, `deep`. | 120 to 150 agents, 6 to 9 hours |
+| A threat model | Writes a draft for the owners to correct | One pass |
+
+The sizes are Cloudflare's own measurements. Claude tells you the plan and waits for your approval
+before it starts agents.
 
 ## Use it
 
 - "Is this upload handler safe?"
-- "Security audit this codebase, quick profile"
-- "Audit the diff between main and this branch, with a budget of 25 agents"
+- "Security review of this branch against main"
+- "Security audit this codebase"
+- "Six-phase audit, quick profile, only the changes since main, with a budget of 25 agents"
 
-A full audit starts many agents, so it can cost a lot. There are three profiles: `quick`, `standard`
-(the default) and `deep`. You can also set a maximum number of agents.
-
-Reports go to `~/security-audit-skill/<repo-name>/run-<N>` unless you choose another folder. They
-describe open vulnerabilities, so keep them out of the repo.
+Reports describe open vulnerabilities, so keep them out of the repo. The dependency check sends public
+package names and versions to an advisory database. It asks first.
 
 ## What it needs
 
-- Node.js, for the scripts that check the report files.
+- Node.js 18 or later, and git.
 
 ## Install
 
