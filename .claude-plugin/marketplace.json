@@ -4,7 +4,7 @@
     "name": "novas-mv"
   },
   "metadata": {
-    "version": "0.4.0",
+    "version": "0.5.0",
     "description": "Claude Code plugins from novas-mv: design workflow, session mods, motion skills, release and security audit"
   },
   "plugins": [
