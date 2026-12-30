@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 (30 December 2026)
+
+- **security-audit** (removed): it is Cloudflare's skill, so get it from
+  [their repo](https://github.com/cloudflare/security-audit-skill). If you installed it from here, run
+  `claude plugin uninstall security-audit@novas`.
+- **release 0.1.2**: the page links to Cloudflare's repo for a full security audit.
+
 ## 0.5.1 (30 December 2026)
 
 - **release 0.1.1**: the page now explains each step, and what `/simplify`, `/code-review` and

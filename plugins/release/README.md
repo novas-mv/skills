@@ -37,7 +37,8 @@ These commands come with Claude Code. You can also run each one by itself.
 - If a review changed any file, the tests for that code run again before the commit.
 - Small problems are not fixed. They are listed in the PR for you to decide.
 
-For a deeper check of a whole app before launch, use [security-audit](../security-audit).
+For a deeper check of a whole app before launch, use Cloudflare's
+[security-audit skill](https://github.com/cloudflare/security-audit-skill).
 
 ## Use it
 
